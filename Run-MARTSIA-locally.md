@@ -19,13 +19,17 @@ CONTRACT_ADDRESS_MARTSIA="<smart_contract_address>"
 HEADER=64
 SERVER_SNI_HOSTNAME="<common_name>"
 
-# Fill in the following addresses and keys
+# Fill in the following names, addresses and keys
+AUTHORITY1_NAME="<name1>"
 AUTHORITY1_ADDRESS="<address1>"
 AUTHORITY1_PRIVATEKEY="<key1>"
+AUTHORITY2_NAME="<name2>"
 AUTHORITY2_ADDRESS="<address2>"
 AUTHORITY2_PRIVATEKEY="<key2>"
+AUTHORITY3_NAME="<name3>"
 AUTHORITY3_ADDRESS="<address3>"
 AUTHORITY3_PRIVATEKEY="<key3>"
+AUTHORITY4_NAME="<name4>"
 AUTHORITY4_ADDRESS="<address4>"
 AUTHORITY4_PRIVATEKEY="<key4>"
 CERTIFIER_ADDRESS="<address5>"
