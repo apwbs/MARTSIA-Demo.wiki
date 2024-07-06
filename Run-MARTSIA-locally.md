@@ -149,19 +149,43 @@ edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certification_readers.sh --re
 }
 ```
 
-Assuming your prompt is still located in `CAKE-demo/sh_files`, type the following line from within the container instance:
+Assuming your prompt is still located in `MARTSIA-demo/sh_files`, type the following line from within the container instance:
 ```terminal
-edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification.sh --input ../json_files/roles.json
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certification.sh --input ../json_files/roles.json
 ```
 Should you have defined a custom metadata file (say, `$CUSTOM_FILE`), give this command to the terminal:
 ```terminal
-edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification.sh --input $CUSTOM_FILE
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certification.sh --input $CUSTOM_FILE
 ``` 
 The registration of the actors’ metadata triggers the start of a new process instance. You should read among the output lines something like the following:
 ```
-process instance id: 4060347763325004880
+process instance id: 14925635490112570688
 ```
-The process instance identifier will be added to the `CAKE-demo/src/.env` file.
+The process instance identifier will be added to the `MARTSIA-demo/src/.env` file.
+
+## Authorities initialization
+To initialize the authorities, open four different containers (in this example there are four authorities, so you need four containers. If you have `n`
+authorities, you need `n` different authorities) with 
+```terminal
+edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
+```
+In each container run one different authority. In this example, `AUTH1` is authority number 1, and so on. So, run
+```terminal
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh authority.sh --authority $AUTHORITY_NUMBER
+```
+where `$AUTHORITY_NUMBER` is 1,2,3 or 4. So, for this example run these commands in the four different containers:
+```terminal
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh authority.sh --authority 1
+```
+```terminal
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh authority.sh --authority 2
+```
+```terminal
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh authority.sh --authority 3
+```
+```terminal
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh authority.sh --authority 4
+```
 
 ## Document ciphering
 Run the SDM server in the `CAKE-demo/src` folder with 
