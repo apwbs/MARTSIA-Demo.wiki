@@ -80,7 +80,7 @@ If you wish to customize the system, define the actors you wish, and provide for
 
 To conclude, move to the `MARTSIA-demo/sh_files` within your container and run
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ ./create_db.sh
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh create_db.sh
 ``` 
 to create the auxiliary relational tables we use in this prototypical implementation of our system to store temporary data (yellow pages, seeds, RSA private keys, etc.).
 
@@ -122,11 +122,11 @@ edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 To initialize MARTSIA using the `roles.json` file in the `MARTSIA-demo/json_files` folder, run 
 the following commands from the `MARTSIA-demo/sh_files` folder. \
 1. 
-Store on chain the public key of the readers. Let us begin, e.g., with the economic operator:
+Store on chain the public key of the readers. Let us begin, e.g., with the manufacturer:
 ```terminal
-edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_readers.sh --reader ECONOMICOPERATOR
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certification_readers.sh --reader MANUFACTURER
 ```
-ECONOMICOPERATOR is one of the actors (see the discussion about the `<ACTOR>` placeholder in the [Requirements, installation and preliminary operations](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) page). Then, run this command for all the remaining actors (in this case: ECONOMICOPERATOR, CUSTOMS and COURIER):
+MANUFACTURER is one of the actors (see the discussion about the `<ACTOR>` placeholder in the [Requirements, installation and preliminary operations](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) page). Then, run this command for all the remaining actors (in this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2):
 ```terminal
 edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_readers.sh --reader CUSTOMS && \
     sh certification_readers.sh --reader COURIER
