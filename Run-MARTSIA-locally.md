@@ -54,13 +54,17 @@ CONTRACT_ADDRESS_MARTSIA="0xa0F54cd0A358F60FF8EF2992e855f12abeCdD733"
 HEADER=64
 SERVER_SNI_HOSTNAME="DI-Sapienza"
 
-# Addresses and keys
+# Names, addresses and keys
+AUTHORITY1_NAME="AUTH1"
 AUTHORITY1_ADDRESS="0x77dfDE8915394f634ec257240Bd6A87Dd57b1459"
 AUTHORITY1_PRIVATEKEY="0x03995be3e1c1341bd2c25df4f8f305d672256b100940b156e52cf714b9f4cbf6"
+AUTHORITY2_NAME="AUTH2"
 AUTHORITY2_ADDRESS="0x323109697DCE76e84EC0e18E092F6A275356E11c"
 AUTHORITY2_PRIVATEKEY="0xd59e77457edfc633317c5146c3150bc9cf623b666543bd4a7676f6333b860ca3"
+AUTHORITY3_NAME="AUTH3"
 AUTHORITY3_ADDRESS="0xe02fBcdFaA700148715882EdF7dfc2a701ec67Dc"
 AUTHORITY3_PRIVATEKEY="0x4afff380d4f4d870ca6b2b6255c776980b2e383417856e302a7a9fcc268d4e28"
+AUTHORITY4_NAME="AUTH4"
 AUTHORITY4_ADDRESS="0x84CD8fD118A0a4fE89fdDB6a4901D27BF14d15De"
 AUTHORITY4_PRIVATEKEY="0xe747b752faddb56eaa2a8895816d75303b0be009faea7af1328ab59dac625460"
 
@@ -128,22 +132,16 @@ edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certification_readers.sh --re
 ```
 MANUFACTURER is one of the actors (see the discussion about the `<ACTOR>` placeholder in the [Requirements, installation and preliminary operations](https://github.com/apwbs/CAKE-demo/wiki/Requirements,-installation-and-preliminary-operations) page). Then, run this command for all the remaining actors (in this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2):
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certification_readers.sh --reader CUSTOMS && \
-    sh certification_readers.sh --reader COURIER
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certification_readers.sh --reader SUPPLIER1 && \
+    sh certification_readers.sh --reader SUPPLIER2
 ```
  \
-2. 
-Certify the Secure Key Manager (SKM) by storing its public key on chain:
-```terminal
-edo@docker-container:/CAKE-demo/sh_files#:~$ sh certification_skm.sh
-```
- \
-3. Store all the necessary metadata about readers, including their attributes and blockchain account addresses. You can find the following set of default values in `CAKE-demo/json_files/roles.json`:
+2. Store all the necessary metadata about readers, including their attributes and blockchain account addresses. You can find the following set of default values in `MARTSIA-demo/json_files/roles.json`:
 ```json
 {
-    "ECONOMICOPERATOR": "ECONOMICOPERATOR",
-    "CUSTOMS": "CUSTOMS",
-    "COURIER": "COURIER"
+    "MANUFACTURER": "MANUFACTURER@AUTH1",
+    "SUPPLIER1": ["SUPPLIER@AUTH2", "ELECTRONICS@AUTH3"],
+    "SUPPLIER2": ["SUPPLIER@AUTH2", "MECHANICS@AUTH4"]
 }
 ```
 
