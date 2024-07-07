@@ -9,7 +9,7 @@ To do so, move to the `MARTSIA-demo/src` directory, then create and open a new f
 ```terminal
 edo@docker-container:/MARTSIA-demo/src#:~$ nano .env
 ```
-(the container comes endowed with `nano`, but feel free to install alternative IDEs of your choice).
+(if the container does not come endowed with `nano` install it through `apt install nano`, but feel free to install alternative IDEs of your choice).
 Below, you can find a default example of which entries the file must contain:
 ```python
 # Smart Contract Address
