@@ -42,7 +42,7 @@ edo@ubuntu-home:~$ sudo docker images
 and copy the 'IMAGE ID' of the martsia_ethereum image created at the previous step (e.g., `5927c8edcaf6`; we will refer to it as `$IMAGE_ID`). Then, 
 run 
 ```terminal
-edo@ubuntu-home:~$ docker run -it --name martsia_ethereum_container --network host -v $PATH_TO_REPO_FOLDER/MARTSIA-demo/:/MARTSIA-demo $IMAGE_ID
+edo@ubuntu-home:~$ sudo docker run -it --name martsia_ethereum_container --network host -v $PATH_TO_REPO_FOLDER/MARTSIA-demo/:/MARTSIA-demo $IMAGE_ID
 ```
 to create a container starting from that image. At this stage, you should see a prompt in your terminal logged as `root` in the container instance.
 
@@ -105,6 +105,10 @@ At this stage, we can launch Ganache:
 edo@ubuntu-home:/GANACHE_DIR#:~$ ./$GANACHE_FILE
 ```
 A new Ganache instance should be running now. 
+If the executable does not work, you may need to install libfuse2:
+```terminal
+edo@ubuntu-home:/GANACHE_DIR#:~$ sudo apt install libfuse2
+```
 
 ### Deploy the smart contract on Ganache
 
