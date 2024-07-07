@@ -171,7 +171,7 @@ edo@ubuntu-home:~$ sudo docker exec -it martsia_ethereum_container bash
 ```
 Change directory to `sh_files`:
 ```terminal
-cd MARTSIA-demo/sh_files
+edo@ubuntu-home:~$ cd MARTSIA-demo/sh_files
 ```
 In each container run one different authority. In this example, `AUTH1` is authority number 1, and so on. So, run
 ```terminal
