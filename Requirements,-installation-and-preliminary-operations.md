@@ -22,7 +22,7 @@ run
 edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
 ```
 
-### Download and run the CAKE container
+### Download and run the MARTSIA container
 
 Download the Docker Image for the Ethereum implementation of MARTSIA stored 
 at the [Docker Hub](https://hub.docker.com/repository/docker/apwbs/martsia/general) with the command 
@@ -108,7 +108,7 @@ A new Ganache instance should be running now.
 
 ### Deploy the smart contract on Ganache
 
-Create and start a new Ganache workspace through it (give it a name of your choice) and copy the IP of the RPC SERVER variable (you can see it in the top header of the window, e.g., `127.0.0.1` in `HTTP://127.0.0.1:7545`) in the `module.exports[networks][development][host]` configuration value of the `$PATH_TO_REPO_FOLDER/CAKE-demo/blockchain/truffle-config.js` file (line 93).
+Create and start a new Ganache workspace through it (give it a name of your choice).
 
 At this stage, the smart contract can be deployed onto the blockchain. To do so, enter the container instance you created before, navigate to the `MARTSIA-demo/blockchain` folder, run 
 ```terminal
