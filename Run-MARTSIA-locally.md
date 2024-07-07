@@ -124,7 +124,7 @@ edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
 
 Then, open a _new_ terminal and type
 ```terminal
-edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
+edo@ubuntu-home:~$ sudo docker exec -it martsia_ethereum_container bash
 ```
 
 To initialize MARTSIA using the `roles.json` file in the `MARTSIA-demo/json_files` folder, run 
@@ -161,13 +161,13 @@ The registration of the actors’ metadata triggers the start of a new process i
 ```
 process instance id: 14925635490112570688
 ```
-The process instance identifier will be added to the `MARTSIA-demo/src/.env` file.
+The process instance identifier will be automatically added to the `MARTSIA-demo/src/.env` file.
 
 ## Authorities initialization
 To initialize the authorities, open four different containers (in this example there are four authorities, so you need four containers. If you have `n`
 authorities, you need `n` different authorities) with 
 ```terminal
-edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
+edo@ubuntu-home:~$ sudo docker exec -it martsia_ethereum_container bash
 ```
 In each container run one different authority. In this example, `AUTH1` is authority number 1, and so on. So, run
 ```terminal
