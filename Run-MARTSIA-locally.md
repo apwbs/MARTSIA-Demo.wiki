@@ -186,60 +186,39 @@ edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh authority.sh --authority 3
 ```terminal
 edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh authority.sh --authority 4
 ```
+At the end of this operation, all the authorities are initialized.
 
 ## Document ciphering
-Run the SDM server in the `CAKE-demo/src` folder with 
-```terminal
-edo@docker-container:/CAKE-demo/src#:~$ python3 sdm_server.py
-``` 
-In the terminal, you should be able to read the IP address of the server in a line like the following one:
-```
-[LISTENING] Server is listening on 100.112.179.123
-```
-Open a new terminal with 
-```terminal
-edo@ubuntu-home:~$ docker exec -it cake_ethereum_container bash
-``` 
-and move to the `CAKE-demo/src` folder.
-Copy and append the running server’s IP address to the `CAKE-demo/src/.env` file, assigning it to the `SERVER` constant. For example:
-```python
-SERVER="100.112.179.123"
-```
-
-The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `CAKE-demo/input_files` folder, where two example items are preloaded (`Import_Declaration.pdf` orand
+The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `MARTSIA-demo/input_files` folder, where two example items are preloaded (`Import_Declaration.pdf` and
 `Transport_Document.pdf`).
 
-A set of default policies to access the items is saved in the `CAKE-demo/json_files/policies.json` file:
+A set of default policies to access the items is saved in the `MARTSIA-demo/json_files/policies.json` file:
 ```json
 {
-    "Import_Declaration.pdf": "(ECONOMICOPERATOR or CUSTOMS)",
-    "Transport_Document.pdf": "(ECONOMICOPERATOR or CUSTOMS or COURIER)"
+    "Import_Declaration.pdf": "(MANUFACTURER@AUTH1 or (SUPPLIER@AUTH2, ELECTRONICS@AUTH3))",
+    "Transport_Document.pdf": "(MANUFACTURER@AUTH1 or (SUPPLIER@AUTH2, MECHANICS@AUTH4))"
 }
+
 ```
 You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in the [demo paper](https://arxiv.org/abs/2405.04152). We shall refer to the policy file as `$POLICIES_FILE`.
 
-To complete the handshake and send a ciphering request, run the following command from within `CAKE-demo/src`:
+To encrypt the files, run the following command from within `MARTSIA-demo/sh_files`:
 ```terminal
-edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --sender_address $SENDER_ADDRESS --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh data_owner.sh --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
-For example, we make the ECONOMICOPERATOR actor (address `0xB287c064C30B201373AC8dCCB48fEA9B8434f10e`) request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies with the following command: 
+For example, we make the MANUFACTURER actor request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies with the following command: 
 ```terminal
-edo@docker-container:/CAKE-demo/sh_files#:~$ sh data_owner_files.sh --sender_address 0xB287c064C30B201373AC8dCCB48fEA9B8434f10e --input ../input_files/ --policies ../json_files/policies.json
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh data_owner.sh -c --sender_name MANUFACTURER --input ../input_files/ --policies ../json_files/policies.json
 ```
-In the terminal where the SDM is running (after the `python3 sdm_server.py` command) you can see the id's associated to every file (in the CAKE context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
+In the terminal where the MANUFACTURER is running you can see the id's associated to every file (in the MARTSIA context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
 ```
-[STARTING] server is starting...
-[LISTENING] Server is listening on 100.112.179.123
-[NEW CONNECTION] ('100.112.179.123', 52270) connected.
-[ACTIVE CONNECTIONS] 1
-Handshake successful
-Import_Declaration slice id: 473329066141510081
-Transport_Document slice id: 12120001746065035142
-message id: 18360168247307130033
-ipfs hash: QmdRE8EQQK2kjkV86GECVHCPrR18sTuUVu8QDsFSBGVpvb
-tx_hash: 0x9e218c8c8c74340c1a4ceeb9cf8b0c5324c91128d0883e2788a7aed367345622
+slice id Import_Declaration.pdf: 10890664176733429233
+slice id Transport_Document.pdf: 12011657233601615302
+message id: 14205450663320370610
+ipfs hash: QmSiz7U4gMEWJmZLa9AiBooPi1YzZnAX5sdNMsRCASQCUZ
+tx_hash: 0xd201573e5c7f49114394913cabb78cabaade5a0c0c142ad3f58fc23570bbf5a6
 ```
-Keep somewhere the IPFS hash to continue with the next step! We will call it `$IPFS_HASH` (in this example, `QmdRE8EQQK2kjkV86GECVHCPrR18sTuUVu8QDsFSBGVpvb`). Do the same with the message ID (henceforth, `$MESSAGE_ID`) and one of the slice IDs (henceforth, `$SLICE_ID)`.
+Keep somewhere the IPFS hash to continue with the next step! We will call it `$IPFS_HASH` (in this example, `QmSiz7U4gMEWJmZLa9AiBooPi1YzZnAX5sdNMsRCASQCUZ`). Do the same with the message ID (henceforth, `$MESSAGE_ID`) and one of the slice IDs (henceforth, `$SLICE_ID)`.
 
 ### Access to data
 If you want to see the encrypted document stored on IPFS, run the following command from within a terminal that has an open container:
