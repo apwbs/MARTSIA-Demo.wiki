@@ -221,6 +221,7 @@ tx_hash: 0xd201573e5c7f49114394913cabb78cabaade5a0c0c142ad3f58fc23570bbf5a6
 Keep somewhere the IPFS hash to continue with the next step! We will call it `$IPFS_HASH` (in this example, `QmSiz7U4gMEWJmZLa9AiBooPi1YzZnAX5sdNMsRCASQCUZ`). Do the same with the message ID (henceforth, `$MESSAGE_ID`) and one of the slice IDs (henceforth, `$SLICE_ID)`.
 
 ### Access to data
+#### Decryption key request
 If you want to see the encrypted document stored on IPFS, run the following command from within a terminal that has an open container:
 ```terminal
 edo@docker-container:~$ ipfs cat $IPFS_HASH
