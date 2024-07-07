@@ -291,7 +291,7 @@ where `$ETHEREUM_READER_ADDRESS` is the address of one of the actors (to simplif
 
 For example: 
 ```terminal
-edo@docker-container:/CAKE-demo/sh_files#:~$ python3 reader.py -m 14119729172311550706 -s 9289114955632667673 --output_folder ../output_files/
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ python3 reader.py -m 14119729172311550706 -s 9289114955632667673 --output_folder ../output_files/
 ```
 A bit of context: With the `client_files.sh` command above, first a handshake is performed. Then, a key is produced. Finally, the decryption phase is completed.
 If the policy allows it, you will see the requested item in clear in the output folder you specified.
