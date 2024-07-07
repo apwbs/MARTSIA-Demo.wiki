@@ -34,7 +34,7 @@ Clone this repo on your computer with
 ```terminal
 edo@ubuntu-home:~$ git clone https://github.com/apwbs/MARTSIA-demo.git
 ```
-In the following, we will refer to the **absolute** directory in which you cloned the project as `$PATH_TO_REPO_FOLDER`. At the end of the cloning, you should find a directory named `MARTSIA-demo` inside `$PATH_TO_REPO_FOLDER`.
+In the following, we will refer to the **absolute path** of the directory in which you cloned the project as `$PATH_TO_REPO_FOLDER`. At the end of the cloning, you should find a directory named `MARTSIA-demo` inside `$PATH_TO_REPO_FOLDER`.
 After that, start one or more containers from the image previously downloaded. To do this, run 
 ```terminal
 edo@ubuntu-home:~$ sudo docker images
