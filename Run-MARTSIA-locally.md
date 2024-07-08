@@ -71,6 +71,8 @@ AUTHORITY3_PRIVATEKEY="0x4afff380d4f4d870ca6b2b6255c776980b2e383417856e302a7a9fc
 AUTHORITY4_NAME="AUTH4"
 AUTHORITY4_ADDRESS="0x84CD8fD118A0a4fE89fdDB6a4901D27BF14d15De"
 AUTHORITY4_PRIVATEKEY="0xe747b752faddb56eaa2a8895816d75303b0be009faea7af1328ab59dac625460"
+CERTIFIER_ADDRESS="0xAC4a60E594042d926C1Bf210f8a57923A6358531"
+CERTIFIER_PRIVATEKEY="0x0ccb80a58ec1e7cfdceeebe7213fcf5e998a30fb2120d281b0b5c14f1e49dff4"
 
 # Addresses and private keys of the actors involved in your run below (change the actor names, if need be)
 MANUFACTURER_ADDRESS="0x3138433c81DBCCb04b9AAdBe4037Bb8A0ad23D62"
@@ -79,8 +81,6 @@ SUPPLIER1_ADDRESS="0x096B95B63A75bD7a974EEe91771Ee8ce4d13Ec51"
 SUPPLIER1_PRIVATEKEY="0x64b62e6bf2e5f71e5b7c9395d0f5a8e141933a8509e09ee943d52591795669d4"
 SUPPLIER2_ADDRESS="0xc0F578f814e763cD9A5f199edd424b938cD33bE5"
 SUPPLIER2_PRIVATEKEY="0xd2337a910cf3ef8bf10cc9c3185232304484e3896a66b8185c75e7ea5402106d"
-CERTIFIER_ADDRESS="0xAC4a60E594042d926C1Bf210f8a57923A6358531"
-CERTIFIER_PRIVATEKEY="0x0ccb80a58ec1e7cfdceeebe7213fcf5e998a30fb2120d281b0b5c14f1e49dff4"
 ```
 **NOTE** This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
 The constants associated with the actors are all in the form `<ACTOR>_ADDRESS` and `<ACTOR>_PRIVATEKEY`.
@@ -196,19 +196,19 @@ The text documents or binary files to be encrypted must be saved into a folder (
 A set of default policies to access the items is saved in the `MARTSIA-demo/json_files/policies.json` file:
 ```json
 {
-    "Import_Declaration.pdf": "(MANUFACTURER@AUTH1 or (SUPPLIER@AUTH2, ELECTRONICS@AUTH3))",
-    "Transport_Document.pdf": "(MANUFACTURER@AUTH1 or (SUPPLIER@AUTH2, MECHANICS@AUTH4))"
+    "Import_Declaration.pdf": "(MANUFACTURER@AUTH1 or (SUPPLIER@AUTH2 and ELECTRONICS@AUTH3))",
+    "Transport_Document.pdf": "(MANUFACTURER@AUTH1 or (SUPPLIER@AUTH2 and MECHANICS@AUTH4))"
 }
 
 ```
 You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in the [demo paper](https://arxiv.org/abs/2405.04152). We shall refer to the policy file as `$POLICIES_FILE`.
 To retrieve the necessary public parameters for the encryption phase, run the following command from within `MARTSIA-demo/sh_files`: 
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh data_owner.sh -generate_parameters
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh data_owner.sh --generate_parameters
 ``` 
 Then, to encrypt the files, run:
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh data_owner.sh -cipher --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh data_owner.sh --cipher --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
 For example, we make the MANUFACTURER actor request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies with the following command: 
 ```terminal
