@@ -5,6 +5,5 @@ This GitHub Wiki contains the following pages:
 
 ## Literature and links
 
-For more information on MARTSIA, please consult our paper entitled "[Fine-grained Data Access Control for
-Collaborative Process Execution on Blockchain](https://arxiv.org/abs/2207.08484)" (DOI: [10.1007/978-3-031-16168-1_4](https://doi.org/10.1007/978-3-031-16168-1_4); slides are available on [SlideShare](https://www.slideshare.net/EdoardoMarangone/finegrained-data-access-control-for-collaborative-process-execution-on-blockchain-253133788)). 
-For the **Algorand**-based implementation, please check out [github.com/apwbs/CAKE-Algorand](https://github.com/apwbs/CAKE-Algorand/)!
+For more information on MARTSIA, please consult our paper entitled "[MARTSIA: Enabling Data Confidentiality for Blockchain-based Process Execution](https://arxiv.org/abs/2303.17977)" (DOI: [10.1007/978-3-031-46587-1_4](https://doi.org/10.1007/978-3-031-46587-1_4); slides are available on [SlideShare](https://www.slideshare.net/slideshow/martsia-enabling-data-confidentiality-for-blockchainbased-process-execution/263105804)). 
+For the **Algorand**-based implementation, please check out [github.com/apwbs/MARTSIA-Algorand](https://github.com/apwbs/MARTSIA-Algorand/)!
