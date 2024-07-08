@@ -16,8 +16,8 @@ and then
 edo@ubuntu-home:~$ sudo sh get-docker.sh
 ```
 
-(alternatively, you can use the APT sources as described on the [Docker website](https://docs.docker.com/engine/install/)). Then, 
-run 
+(alternatively, you can use the APT sources as described on the [Docker website](https://docs.docker.com/engine/install/)). 
+Then, run 
 ```terminal
 edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
 ```
