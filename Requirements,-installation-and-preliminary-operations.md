@@ -106,11 +106,6 @@ edo@ubuntu-home:/GANACHE_DIR#:~$ ./$GANACHE_FILE
 ```
 A new Ganache instance should be running now. 
 
-If the executable does not work, you may need to install libfuse2:
-```terminal
-edo@ubuntu-home:/GANACHE_DIR#:~$ sudo apt install libfuse2
-```
-
 ### Deploy the smart contract on Ganache
 
 Create and start a new Ganache workspace through it (give it a name of your choice).
