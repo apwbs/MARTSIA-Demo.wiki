@@ -204,25 +204,25 @@ A set of default policies to access the items is saved in the `MARTSIA-demo/json
 You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in the [demo paper](https://arxiv.org/abs/2405.04152). We shall refer to the policy file as `$POLICIES_FILE`.
 To retrieve the necessary public parameters for the encryption phase, run the following command from within `MARTSIA-demo/sh_files`: 
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh data_owner.sh -g
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh data_owner.sh --generate_parameters
 ``` 
 Then, to encrypt the files, run:
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh data_owner.sh -c --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh data_owner.sh -cipher --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
 For example, we make the MANUFACTURER actor request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies with the following command: 
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh data_owner.sh -c --sender_name MANUFACTURER --input ../input_files/ --policies ../json_files/policies.json
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh data_owner.sh -cipher --sender_name MANUFACTURER --input ../input_files/ --policies ../json_files/policies.json
 ```
 In the terminal where the MANUFACTURER is running you can see the id's associated to every file (in the MARTSIA context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
 ```
-slice id Import_Declaration.pdf: 14467403824444572538
-slice id Transport_Document.pdf: 9289114955632667673
-message id: 14119729172311550706
-ipfs hash: QmcMeqcw57DLEuSTyXz2f8oXC1TcjqrKqKrYPENVogfrxK
-tx_hash: 0x9c0f934c3f5fa576fea5bb3dd161159b4b5225c49cc05fa362adbf802819596a
+slice id Import_Declaration.pdf: 2544480404428118010
+slice id Transport_Document.pdf: 6156284605117334969
+message id: 14748677860627895232
+ipfs hash: QmbecNnHwgg95mh9pniHK8vT3mdx7EbisPLCHk62WPjarb
+tx_hash: 0xbfa46dc1ecaa09fa5f30a16d4f22a62f697a84549146ec9694d9fb962bfed4e1
 ```
-Keep somewhere the IPFS hash to continue with the next step! We will call it `$IPFS_HASH` (in this example, `QmSiz7U4gMEWJmZLa9AiBooPi1YzZnAX5sdNMsRCASQCUZ`). Do the same with the message ID (henceforth, `$MESSAGE_ID`) and one of the slice IDs (henceforth, `$SLICE_ID)`.
+Keep somewhere the IPFS hash to continue with the next step! We will call it `$IPFS_HASH` (in this example, `QmbecNnHwgg95mh9pniHK8vT3mdx7EbisPLCHk62WPjarb`). Do the same with the message ID (henceforth, `$MESSAGE_ID`) and one of the slice IDs (henceforth, `$SLICE_ID)`.
 
 ### Access to data
 This phase is divided into to parts. The first part is where a reader asks the authorities the part of the final decryption key (partial decryption key) that 
@@ -230,7 +230,8 @@ that particular authority can generate. The second part is where the reader merg
 accesses the documents.
 
 #### Decryption key request
-To request a partial decryption key to all the authorities, in each opened container for each authority (you should have left them opened after the authority initialization), run:
+To request a partial decryption key to all the authorities, first the server for each authority has to be started. 
+In each opened container for each authority (you should have left them opened after the authority initialization), run:
 ```terminal
 edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh server_authority.sh --authority 1
 ```
@@ -259,15 +260,26 @@ HEADER=64
 SERVER_SNI_HOSTNAME="DI-Sapienza"
 SERVER_ADDRESS="192.168.1.21"
 ```
-In a different container from the authorities, run `sh client.sh`. 
-With this command, the client/reader starts a handshake procedure with all the authorities and then asks for a partial decryption key. 
+Now that all the authorities servers are listening, to start the handshake procedure run:
+```terminal
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh client.sh --num_authorities $AUTHORITIES_NUMBER --requester_name $REQUESTER_NAME --handshake
+```
+For this particular example the command is:
+```terminal
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh client.sh --num_authorities 4 --requester_name SUPPLIER1 --handshake
+```
+Then, run 
+```terminal
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh client.sh --num_authorities 4 --requester_name SUPPLIER1 --generate_key
+```
+to obtain a partial decryption key (one for each authority). 
 
 #### Access document
 If you want to see the encrypted document stored on IPFS, run the following command from within a terminal that has an open container:
 ```terminal
 edo@docker-container:~$ ipfs cat $IPFS_HASH
 ```
-For example: `ipfs cat QmSvV9R2FcfkAahinyegnTStdjPuzGCteRsN6iXigtdYDa`.
+For example: `ipfs cat QmbecNnHwgg95mh9pniHK8vT3mdx7EbisPLCHk62WPjarb`.
 
 It is absolutely incomprehensible, isn't it? To read the decrypted data, open a new terminal with 
 ```terminal
@@ -278,22 +290,21 @@ Move to `MARTSIA-demo/` and create a folder that is going to contain the output 
 edo@docker-container:/MARTSIA-demo/#:~$ mkdir output_files
 ```
 
-Then, from the src folder, 
+Then, from the sh folder, run 
 ```terminal
-edo@docker-container:/MARTSIA-demo/src#:~$ python3 reader.py -g
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh reader.sh --generate_parameters
 ```
 to retrieve the public parameters needed. 
 Then, run 
 ```terminal
-edo@docker-container:/MARTSIA-demo/src#:~$ python3 reader.py -m $MESSAGE_ID -s $SLICE_ID --output_folder $PATH_TO_OUTPUT_FOLDER
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh reader.sh --access --message_id $MESSAGE_ID --slice_id $SLICE_ID --requester_name $READER_NAME --output_folder $PATH_TO_OUTPUT_FOLDER
 ```
-where `$ETHEREUM_READER_ADDRESS` is the address of one of the actors (to simplify the workflow, we spare you the pain of the authentication phase that is necessary to ensure that the request comes from the actor who has the associated private and public key), and `$MESSAGE_ID` and `$SLICE_ID` are the identifiers of the message and the item you wish to inspect, respectively.
+where `$MESSAGE_ID` and `$SLICE_ID` are the identifiers of the message and the item you wish to inspect, respectively and `$READER_NAME` is the name of the user that performs the action.
 
 For example: 
 ```terminal
-edo@docker-container:/CAKE-demo/sh_files#:~$ python3 reader.py -m 14119729172311550706 -s 9289114955632667673 --output_folder ../output_files/
+edo@docker-container:/CAKE-demo/sh_files#:~$ sh reader.sh --access --message_id 14748677860627895232 --slice_id 2544480404428118010 --requester_name SUPPLIER1 --output_folder ../output_files/
 ```
-A bit of context: With the `client_files.sh` command above, first a handshake is performed. Then, a key is produced. Finally, the decryption phase is completed.
 If the policy allows it, you will see the requested item in clear in the output folder you specified.
 
 That’s it. Have fun!
