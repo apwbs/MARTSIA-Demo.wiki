@@ -281,7 +281,7 @@ Move to `MARTSIA-demo/` and create a folder that is going to contain the output 
 ```terminal
 edo@docker-container:/MARTSIA-demo/#:~$ mkdir output_files
 ```
-
+a
 Then, from the src folder, 
 ```terminal
 edo@docker-container:/MARTSIA-demo/src#:~$ python3 reader.py -g
