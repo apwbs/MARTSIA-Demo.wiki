@@ -1,7 +1,7 @@
 This GitHub Wiki contains the following pages:
 * [**Home**](https://github.com/apwbs/MARTSIA-demo/wiki): This page.
 * [**Requirements, installation and preliminary operations**](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations): A description of the requirements to run MARTSIA, from the docker execution to the .env file configuration.
-* [**Run MARTSIA locally**](https://github.com/apwbs/MARTSIA-demo/wiki/Run-CAKE-locally): A step-by-step guide to run MARTSIA locally.
+* [**Run MARTSIA locally**](https://github.com/apwbs/MARTSIA-demo/wiki/Run-MARTSIA-locally): A step-by-step guide to run MARTSIA locally.
 
 ## Literature and links
 
