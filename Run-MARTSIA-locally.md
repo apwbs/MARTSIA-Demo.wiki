@@ -115,7 +115,7 @@ NOTE: You also need to restart Ganache if you closed it. Navigate to the Ganache
 ```terminal
 edo@ubuntu-home:~$ ./$GANACHE_FILE
 ```
-where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract).
+where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#set-up-the-smart-contract).
 
 If you encounter a permission error, re-run:
 ```terminal
