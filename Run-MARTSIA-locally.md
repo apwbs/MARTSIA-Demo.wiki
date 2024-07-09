@@ -44,7 +44,7 @@ SUPPLIER2_ADDRESS="<address8>"
 SUPPLIER2_PRIVATEKEY="<key8>"
 ```
 First of all, associate the blockchain address of the smart contract deployed in the previous step.
-After that line, associate private keys and addresses to the core components of MARTSIA and its actors (please find more information about their functionalities on the [MARTSIA paper](https://doi.org/10.48550/arXiv.2207.08484)). 
+After that line, associate private keys and addresses to the core components of MARTSIA and its actors (please find more information about their functionalities on the [MARTSIA conference paper](https://arxiv.org/abs/2303.17977) and on the [MARTSIA extended paper](https://arxiv.org/abs/2308.03791)). 
 **Notice** that the private keys are _not_ supposed to be stored in a file in-clear in production environments. We do so in this demo for the sake of simplicity.
 
 You can find pre-built addresses and private keys among the default accounts generated within the Ganache workspace (move the focus to the Ganache workspace again to take inspiration: addresses are in clear while the associated private keys can be found by clicking on the key icons to the right).
