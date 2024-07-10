@@ -110,9 +110,11 @@ If you wish to customize the system, change the number of authorities or the act
 
 To conclude, move to the `MARTSIA-demo/sh_files` within your container and run
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh create_db.sh
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh db_and_IPFS.sh
 ``` 
-to create the auxiliary relational tables we use in this prototypical implementation of our system to store temporary data (yellow pages, seeds, RSA private keys, etc.).
+In this manner, we create the auxiliary relational tables to store temporary data (yellow pages, seeds, RSA private keys, etc.) and we start IPFS.
+
+Let this service instance run on its own. We are not going to meddle with it for a while.
 
 If you ever wish to reset all the auxiliary relational tables to start from scratch you can run the following command:
 ```terminal
@@ -121,17 +123,10 @@ edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh reset_db.sh
 
 ## Initialize the MARTSIA application
 Every time you wish to play with MARTSIA, a terminal with the container instance up and running is necessary.
-If the [previously](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations) created container is still up and running on your computer, you can skip the following command.
-Otherwise, run:
+We need to run:
 ```terminal
 edo@ubuntu-home:~$ docker start martsia_ethereum_container && docker attach martsia_ethereum_container
 ```
-
-In any case, we have something new to do: Start IPFS as follows from within the aforementioned container instance:
-```terminal
-edo@docker-container:~$ ipfs daemon
-```
-Let this service instance run on its own. We are not going to meddle with it for a while.
 
 NOTE: You also need to restart Ganache if you closed it. Navigate to the Ganache folder with a new terminal and run:
 ```terminal
@@ -144,188 +139,123 @@ If you encounter a permission error, re-run:
 edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
 ```
 
-Then, open a _new_ terminal and type
+To initialize MARTSIA using the `roles.json` file in the `MARTSIA-demo/json_files` folder, run 
+the following command from the `MARTSIA-demo/sh_files` folder. \
+
 ```terminal
-edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certifications.sh --input ../json_files/roles.json
 ```
 
-To initialize MARTSIA using the `roles.json` file in the `MARTSIA-demo/json_files` folder, run 
-the following commands from the `MARTSIA-demo/sh_files` folder. \
-1. 
-Store on chain the public key of the readers. Let us begin, e.g., with the manufacturer:
+Should you have defined a custom metadata file (say, `$CUSTOM_FILE`), give this command to the terminal:
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certification_readers.sh --reader MANUFACTURER
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certifications.sh --input $CUSTOM_FILE
 ```
-Then, run this command for all the remaining actors (in this case: MANUFACTURER, SUPPLIER1 and SUPPLIER2):
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certification_readers.sh --reader SUPPLIER1 && \
-    sh certification_readers.sh --reader SUPPLIER2
-```
- \
-2. Store all the necessary metadata about readers, including their attributes and blockchain account addresses. You can find the following set of default values in `MARTSIA-demo/json_files/roles.json`:
+
+This command stores on chain the necessary metadata about all the readers, including their attributes and blockchain account addresses.
+You can find the following set of default values in `MARTSIA-demo/json_files/roles.json`:
 ```json
 {
     "MANUFACTURER": "MANUFACTURER@AUTH1",
-    "SUPPLIER1": ["SUPPLIER@AUTH2", "ELECTRONICS@AUTH3"],
-    "SUPPLIER2": ["SUPPLIER@AUTH2", "MECHANICS@AUTH4"]
+    "INTERNATIONAL_SUPPLIER": ["INTERNATIONAL@AUTH2", "SUPPLIER@AUTH3", "SUPPLIER@AUTH4"],
+    "NATIONAL_CUSTOMS": ["CUSTOMS@AUTH1", "CUSTOMS@AUTH4"],
+    "INTERNATIONAL_CUSTOMS": ["CUSTOMS@AUTH1", "INTERNATIONAL@AUTH2"],
+    "INTERNATIONAL_CARRIER": ["INTERNATIONAL@AUTH3", "CARRIER@AUTH2"]
 }
 ```
 
-Assuming your prompt is still located in `MARTSIA-demo/sh_files`, type the following line from within the container instance:
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certification.sh --input ../json_files/roles.json
-```
-Should you have defined a custom metadata file (say, `$CUSTOM_FILE`), give this command to the terminal:
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certification.sh --input $CUSTOM_FILE
-``` 
 The registration of the actors’ metadata triggers the start of a new process instance. You should read among the output lines something like the following:
 ```
 process instance id: 14925635490112570688
 ```
-The process instance identifier will be added to the `MARTSIA-demo/src/.env` file.
+The process instance identifier will be added automatically to the `MARTSIA-demo/src/.env` file.
 
 ## Authorities initialization
-To initialize the authorities, open four different containers (in this example there are four authorities, so you need four containers. If you have `n`
-authorities, you need `n` different authorities) with 
+To initialize the authorities, move to "MARTSIA-demo/sh_files" from a regular console (not inside the container), and execute the following command:
 ```terminal
-edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
+edo@ubuntu-home/MARTSIA-demo/sh_files:~$ ./authorities.sh
 ```
-In each container run one different authority. In this example, `AUTH1` is authority number 1, and so on. So, run
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh authority.sh --authority $AUTHORITY_NUMBER
-```
-where `$AUTHORITY_NUMBER` is 1,2,3 or 4. So, for this example run these commands in the four different containers:
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh authority.sh --authority 1
-```
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh authority.sh --authority 2
-```
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh authority.sh --authority 3
-```
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh authority.sh --authority 4
-```
-At the end of this operation, all the authorities are initialized. HINT: do not close these 4 containers (one for each authority)
-because they will be used in the following. If you close them, you have to re-open them again. 
 
-## Document ciphering
-The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `MARTSIA-demo/input_files` folder, where two example items are preloaded (`Import_Declaration.pdf` and
-`Transport_Document.pdf`).
+This script will start "n" consoles, depending on how many authorities there are. At the end of this operation, all the authorities will be initialized and ready to answer for request partial decryption keys from the actors.
 
-A set of default policies to access the items is saved in the `MARTSIA-demo/json_files/policies.json` file:
-```json
-{
-    "Import_Declaration.pdf": "(MANUFACTURER@AUTH1 or (SUPPLIER@AUTH2 and ELECTRONICS@AUTH3))",
-    "Transport_Document.pdf": "(MANUFACTURER@AUTH1 or (SUPPLIER@AUTH2 and MECHANICS@AUTH4))"
-}
-
-```
-You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in the [demo paper](https://arxiv.org/abs/2405.04152). We shall refer to the policy file as `$POLICIES_FILE`.
-To retrieve the necessary public parameters for the encryption phase, run the following command from within `MARTSIA-demo/sh_files`: 
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh data_owner.sh --generate_parameters
-``` 
-Then, to encrypt the files, run:
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh data_owner.sh --cipher --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
-``` 
-For example, we make the MANUFACTURER actor request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies with the following command: 
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh data_owner.sh --cipher --sender_name MANUFACTURER --input ../input_files/ --policies ../json_files/policies.json
-```
-In the terminal where the MANUFACTURER is running you can see the id's associated to every file (in the MARTSIA context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
-```
-slice id Import_Declaration.pdf: 14467403824444572538
-slice id Transport_Document.pdf: 9289114955632667673
-message id: 14119729172311550706
-ipfs hash: QmcMeqcw57DLEuSTyXz2f8oXC1TcjqrKqKrYPENVogfrxK
-tx_hash: 0x9c0f934c3f5fa576fea5bb3dd161159b4b5225c49cc05fa362adbf802819596a
-```
-Keep somewhere the IPFS hash to continue with the next step! We will call it `$IPFS_HASH` (in this example, `QmSiz7U4gMEWJmZLa9AiBooPi1YzZnAX5sdNMsRCASQCUZ`). Do the same with the message ID (henceforth, `$MESSAGE_ID`) and one of the slice IDs (henceforth, `$SLICE_ID)`.
-
-### Access to data
-This phase is divided into to parts. The first part is where a reader asks the authorities the part of the final decryption key (partial decryption key) that 
-that particular authority can generate. The second part is where the reader mergers all the partial keys to generate the final decryption key and with that key 
-accesses the documents.
-
-#### Decryption key request
-To request a partial decryption key to all the authorities, each server for each authority must be up. So, in every opened container for each authority (you should have left them opened after the authority initialization), run:
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh server_authority.sh --authority 1
-```
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh server_authority.sh --authority 2
-```
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh server_authority.sh --authority 3
-```
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh server_authority.sh --authority 4
-```
-You should see the authority server up and running, listening for partial decryption keys requests like this:
+.You should see the authority servers up and running, listening for partial decryption keys requests like this:
 ```
 [STARTING] server is starting...
 [LISTENING] Server is listening on 192.168.1.21
 ```
-Open the `.env` file and add a new constant called SERVER_ADDRESS where you put the IP address (in this example: 192.168.1.21).
-```terminal
-edo@docker-container:/MARTSIA-demo/src#:~$ nano .env
-```
-The result should be similar to this partial `.env` file
-```python
-# Environment variables
-HEADER=64
-SERVER_SNI_HOSTNAME="DI-Sapienza"
-SERVER_ADDRESS="192.168.1.21"
-```
-To request for a partial decryption key to each authority, first the reader has to perform a handshake. To do this, run:
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh client.sh --num_authorities $AUTHORITIES_NUMBER --requester_name $REQUESTER_NAME --handshake
-```
-In this example, the command is:
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh client.sh --num_authorities 4 --requester_name SUPPLIER1 --handshake
-```
-Then, the requester can ask for a partial decryption key with:
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh client.sh --num_authorities 4 --requester_name SUPPLIER1 --generate_key
-```
-At this point all the authorities have generated a partial decryption key for the reader who asked for them and the reader is ready to access the encrypted data.
+You should leave them in IDLE.
 
-#### Access document
+
+## Document ciphering
+The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `MARTSIA-demo/input_files` folder, where four example items are preloaded (`export_document_slice1.pdf`, `export_document_slice2.pdf`, `export_document_slice3.pdf` and `export_document_slice4.pdf`).
+
+A set of default policies to access the items is saved in the `MARTSIA-demo/json_files/policies.json` file:
+```json
+{
+    "export_document_slice1.pdf": "(CUSTOMS@AUTH1 or ((SUPPLIER@AUTH3 and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1 or (CARRIER@AUTH2 and INTERNATIONAL@AUTH3)))",
+    "export_document_slice2.pdf": "(CUSTOMS@AUTH1 or (SUPPLIER@AUTH4 and INTERNATIONAL@AUTH2))",
+    "export_document_slice3.pdf": "((SUPPLIER@AUTH4 and SUPPLIER@AUTH3 and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1)",
+    "export_document_slice4.pdf": "(CUSTOMS@AUTH1 or ((SUPPLIER@AUTH3 and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1))"
+}
+
+```
+You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in the [demo paper](https://arxiv.org/abs/2405.04152). We shall refer to the policy file as `$POLICIES_FILE`.
+
+
+To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a docker instance within `MARTSIA-demo/sh_files`: 
+```terminal
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh cipher.sh --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
+``` 
+For example, we make the INTERNATIONAL_SUPPLIER actor request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies with the following command: 
+```terminal
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh cipher.sh --sender_name INTERNATIONAL_SUPPLIER --input ../input_files/ --policies ../json_files/policies.json
+```
+In the terminal where the INTERNATIONAL_SUPPLIER is running you can see the id's associated to every file (in the MARTSIA context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
+```
+slice id export_document_slice1.pdf: 10965784126362483592
+slice id export_document_slice2.pdf: 11205656448068653371
+slice id export_document_slice3.pdf: 15419486383036832529
+slice id export_document_slice4.pdf: 14387292692100591537
+message id: 10136057625040568760
+ipfs hash: QmTZGG1upERrfc2zFENB3LsSmnmjx9vTFehGFwNU3z5BEp
+tx_hash: 0x835e3b46d75ea6cebb695d01a308837691a4dbf01cef922bae8e62aad25d94d9
+```
+If you wish, you can keep somewhere the message ID (henceforth, `$MESSAGE_ID`) and the slice IDs (henceforth, `$SLICE_ID)` to decipher them afterwards. Otherwise, you will be able to decipher directly using file names as an option for the slice and 'last_message_id' as an option for message_id.
+
 If you want to see the encrypted document stored on IPFS, run the following command from within a terminal that has an open container:
 ```terminal
-edo@docker-container:~$ ipfs cat $IPFS_HASH
+edo@docker-container:~$ if's cat $IPFS_HASH
 ```
-For example: `ipfs cat QmSvV9R2FcfkAahinyegnTStdjPuzGCteRsN6iXigtdYDa`.
+Where $IPFS_HASH is the value ipfs hash from the last script.
+For example: `ipfs cat QmTZGG1upERrfc2zFENB3LsSmnmjx9vTFehGFwNU3z5BEp`.
 
-It is absolutely incomprehensible, isn't it? To read the decrypted data, open a new terminal with 
+It is absolutely incomprehensible, isn't it?
+
+
+### Access to data
+This last step can be seen as two separated parts. The first one is where a reader asks the authorities the part of the final decryption key (partial decryption key) that 
+that particular authority can generate. The second part is where the reader mergers all the partial keys to generate the final decryption key and with that key 
+accesses the documents. To simplify those steps we merged them together in a single command.
+
+ To read the decrypted data, open a new terminal with 
 ```terminal
 edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
+
 Move to `MARTSIA-demo/` and create a folder that is going to contain the output files. For this example, run
 ```terminal
 edo@docker-container:/MARTSIA-demo/#:~$ mkdir output_files
 ```
 
-Then, from the sh folder, run
+Then from the sh_folder run:
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh reader.sh --generate_parameters
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh decipher.sh --message_id $MESSAGE_ID --slice_id $SLICE_ID --requester_name $READER_NAME --output_folder $PATH_TO_OUTPUT_FOLDER
 ```
-to retrieve the public parameters needed. 
-Then, run 
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh reader.sh --access --message_id $MESSAGE_ID --slice_id $SLICE_ID --reader_name $READER_NAME --output_folder $PATH_TO_OUTPUT_FOLDER
-```
-where `$MESSAGE_ID` and `$SLICE_ID` are the identifiers of the message and the item you wish to inspect, respectively, and `$READER_NAME` is the name of the reader who is performing the action.
+`$MESSAGE_ID` is the identifier of the message and `$SLICE_ID` the item you wish to inspect. As mentioned earlier, the `$MESSAGE_ID` can be specified with the numeric identifier itself or directly with "last_message_id". The `$SLICE_ID` instead can be provided again as the numeric identifier, as "sliceX" where X is the slice number or directly by the name of the file encrypted. `$READER_NAME` instead is the name of the reader who is performing the action.
 
 For example: 
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh reader.sh --access --message_id 16344054654678738147 --slice_id 11467767808635505589 --reader_name SUPPLIER1 --output_folder ../output_files/
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh decipher.sh --message_id last_message_id --slice_id slice1 --requester_name INTERNATIONAL_SUPPLIER --output_folder ../output_files/
 ```
-If the policy allows it, you will see the requested item in clear in the output folder you specified.
+If the policy allows it, you will see the requested item in clear in the output folder you specified. 
 
 That’s it. Have fun!
