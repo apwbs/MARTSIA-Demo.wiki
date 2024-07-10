@@ -181,7 +181,7 @@ process instance id: 14925635490112570688
 The process instance identifier will be automatically added to the `MARTSIA-demo/src/.env` file.
 
 ## Authorities initialization
-To initialize the authorities, move to "MARTSIA-demo/sh_files" from a regular console (not inside the container), and execute the following command
+To initialize the authorities, move to `MARTSIA-demo/sh_files` from a regular console (not inside the container), and execute the following command
 ```terminal
 edo@ubuntu-home/MARTSIA-demo/sh_files:~$ bash authorities.sh
 ```
