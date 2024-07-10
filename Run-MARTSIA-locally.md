@@ -63,7 +63,7 @@ The constants associated with the actors are all in the form `<ACTOR>_ADDRESS` a
 
 By default, the file should appear as follows. If you chose the simplified startup, it should already be ready to run with the right accounts from Ganache. The only difference should be the value of the parameter "CONTRACT_ADDRESS_MARTSIA". 
 
-If you chose another "Common Name" during the generation of the SSL Certificates for the server, you need to change the "SERVER_SNI_HOSTNAME" parameter.
+If you chose another "Common Name" during the generation of the SSL Certificates for the server, you need to change the value of the "SERVER_SNI_HOSTNAME" parameter.
 ```python
 # Smart Contract Address
 CONTRACT_ADDRESS_MARTSIA="0x3D163a2e9AbD5142FB118C44204e9556d1a61C19"
