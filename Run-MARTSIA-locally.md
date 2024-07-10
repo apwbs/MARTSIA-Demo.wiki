@@ -236,7 +236,7 @@ This last step can be seen as two separated parts. The first one is where a read
 that particular authority can generate. The second part is where the reader mergers all the partial keys to generate the final decryption key and with that key 
 accesses the documents. To simplify those steps we merged them together in a single command.
 
- To read the decrypted data, open a new terminal with 
+ To read the decrypted data, if needed, open a new terminal with 
 ```terminal
 edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
