@@ -60,7 +60,7 @@ Here we have the association between private keys and addresses to the core comp
 
 You can find pre-built addresses and private keys among the default accounts generated within the Ganache workspace (move the focus to the Ganache workspace again to take inspiration: addresses are in clear while the associated private keys can be found by clicking on the key icons to the right).
 
-By default, the file should look like this and should already be ready to run with the right accounts from Ganache. The only difference will be CONTRACT_ADDRESS_MARTSIA:
+By default, the file should look like this and should already be ready to run with the right accounts from Ganache. The only difference should be "CONTRACT_ADDRESS_MARTSIA":
 ```python
 # Smart Contract Address
 CONTRACT_ADDRESS_MARTSIA="0x3D163a2e9AbD5142FB118C44204e9556d1a61C19"
