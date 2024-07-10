@@ -236,7 +236,7 @@ If you want to see the encrypted document stored on IPFS, run the following comm
 ```terminal
 edo@docker-container:~$ if's cat $IPFS_HASH
 ```
-Where $IPFS_HASH is the value ipfs hash from the last script.
+Where `$IPFS_HASH` is the value ipfs hash from the last script.
 For example: `ipfs cat QmTZGG1upERrfc2zFENB3LsSmnmjx9vTFehGFwNU3z5BEp`.
 
 It is absolutely incomprehensible, isn't it?
