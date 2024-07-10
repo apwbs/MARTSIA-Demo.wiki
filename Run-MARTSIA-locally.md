@@ -105,7 +105,6 @@ INTERNATIONAL_CARRIER_PRIVATEKEY="0x79b5e533324a3a7273616c4586959d9fc78723c1036e
 ```
 This pre-built addresses and private keys are from the accounts generated within the Ganache workspace from the Mnemonic entered before (addresses are in clear while the associated private keys can be found by clicking on the key icons to the right).
 
-**NOTE** This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
 The constants associated with the actors are all in the form `<ACTOR>_ADDRESS` and `<ACTOR>_PRIVATEKEY`.
 If you wish to customize the system, define the actors you wish, and provide for each role a configuration key/value pair as above. Make sure to remember them for the following step.
 
