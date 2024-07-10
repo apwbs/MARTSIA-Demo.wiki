@@ -120,7 +120,7 @@ In this manner, we create the auxiliary relational tables to store temporary dat
 
 Let this service instance run on its own. We are not going to meddle with it for a while.
 
-If you ever wish to reset all the auxiliary relational tables to start from scratch you can run the following command:
+If you ever wish to reset all the auxiliary relational tables to start from scratch you can run the following command
 ```terminal
 edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh reset_db.sh
 ```
