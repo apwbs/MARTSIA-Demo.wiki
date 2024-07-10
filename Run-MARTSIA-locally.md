@@ -10,7 +10,7 @@ Here, open the .env file with a text editor as follows:
 edo@docker-container:/MARTSIA-demo/src#:~$ nano .env
 ```
 (The container comes endowed with `nano`, but feel free to install alternative IDEs of your choice).
-Below, you can find a default example of which entries the file contains:
+Below, you can find a default example of which entries the file must contain:
 ```python
 # Smart Contract Address
 CONTRACT_ADDRESS_MARTSIA="<smart_contract_address>"
