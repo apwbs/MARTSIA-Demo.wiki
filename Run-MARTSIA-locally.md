@@ -151,7 +151,7 @@ edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
 
 To initialize MARTSIA using the `roles.json` file in the `MARTSIA-demo/json_files` folder, run 
-the following command from the `MARTSIA-demo/sh_files` folder.
+the following command from the `MARTSIA-demo/sh_files` folder
 
 ```terminal
 edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certifications.sh --input ../json_files/roles.json
