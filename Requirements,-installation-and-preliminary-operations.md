@@ -115,7 +115,7 @@ The following commands should work without any issues, but if you encounter some
 
 At this stage, the smart contract can be deployed onto the blockchain. To do so, enter the container instance you created before, navigate to the `MARTSIA-demo/sh_files` folder, run 
 ```terminal
-edo@docker-container:/MARTSIA-demo/blockchain#:~$ sh deployment.sh
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh deployment.sh
 ```
 and wait for the deployment of the contract on-chain.
 
