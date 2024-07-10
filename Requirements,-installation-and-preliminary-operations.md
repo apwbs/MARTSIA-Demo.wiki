@@ -108,8 +108,15 @@ edo@ubuntu-home:/GANACHE_DIR#:~$ ./$GANACHE_FILE
 A new Ganache instance should be running now. 
 
 ### Deploy the smart contract on Ganache
-Now click 'NEW WORKSPACE' and choose a name of your choice. To simplify future steps, go to the 'ACCOUNTS & KEYS' section and enter the Mnemonic `control pulse code indoor off imitate uncover lesson fragile isolate fault blast`. In this way you will not have to perform a cumbersome step of copying and pasting public and private keys afterwards. Finally click on 'START' in the top right-hand corner to launch Ganache.
+Now click 'NEW WORKSPACE' and choose a name of your choice.
 
+For this tutorial, you can initiate Ganache in two ways:
+
+1) Simplified start-up: go to the 'ACCOUNTS & KEYS' section and enter the Mnemonic `control pulse code indoor off imitate uncover lesson fragile isolate fault blast`. In this way, you will not have to perform a cumbersome step of copying and pasting public and private keys afterwards
+
+2) Standard start-up: start Ganache without setting any options. Further copy-and-paste steps for public and private keys will be required afterwards.
+
+Finally click on 'START' in the top right-hand corner to launch Ganache.
 
 The following commands should work without any issues, but if you encounter some IP address or PORT problems, copy the IP of the RPC SERVER, the PORT NUMBER and the NETWORK ID variables (you can see them in the top header of the window, e.g., `127.0.0.1` in `HTTP://127.0.0.1:7545` for the RCP SERVER, `7545` for the PORT NUMBER and `5777` for the NETWORK ID) in the `module.exports[networks][development][host]` configuration value of the `$PATH_TO_REPO_FOLDER/MARTSIA-demo/blockchain/truffle-config.js` file (lines 93,94,95).
 
