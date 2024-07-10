@@ -4,13 +4,13 @@
 - [Access to data](#access-to-data)
 
 ## Set the environment
-After deploying the contract, create a file named `.env` in the `MARTSIA-demo/src` folder.
-To do so, move to the `MARTSIA-demo/src` directory, then create and open a new file with a text editor as follows:
+After deploying the contract, move to the `MARTSIA-demo/src` folder.
+Here, open the .env file with a text editor as follows:
 ```terminal
 edo@docker-container:/MARTSIA-demo/src#:~$ nano .env
 ```
 (The container comes endowed with `nano`, but feel free to install alternative IDEs of your choice).
-Below, you can find a default example of which entries the file must contain:
+Below, you can find a default example of which entries the file contains:
 ```python
 # Smart Contract Address
 CONTRACT_ADDRESS_MARTSIA="<smart_contract_address>"
@@ -23,36 +23,47 @@ SERVER_SNI_HOSTNAME="<common_name>"
 AUTHORITY1_NAME="<name1>"
 AUTHORITY1_ADDRESS="<address1>"
 AUTHORITY1_PRIVATEKEY="<key1>"
+
 AUTHORITY2_NAME="<name2>"
 AUTHORITY2_ADDRESS="<address2>"
 AUTHORITY2_PRIVATEKEY="<key2>"
+
 AUTHORITY3_NAME="<name3>"
 AUTHORITY3_ADDRESS="<address3>"
 AUTHORITY3_PRIVATEKEY="<key3>"
+
 AUTHORITY4_NAME="<name4>"
 AUTHORITY4_ADDRESS="<address4>"
 AUTHORITY4_PRIVATEKEY="<key4>"
+
 CERTIFIER_ADDRESS="<address5>"
 CERTIFIER_PRIVATEKEY="<key5>"
 
 # Add addresses and private keys of the actors involved in your run below (change the actor names, if need be)
 MANUFACTURER_ADDRESS="<address6>"
 MANUFACTURER_PRIVATEKEY="<key6>"
-SUPPLIER1_ADDRESS="<address7>"
-SUPPLIER1_PRIVATEKEY="<key7>"
-SUPPLIER2_ADDRESS="<address8>"
-SUPPLIER2_PRIVATEKEY="<key8>"
+
+INTERNATIONAL_SUPPLIER_ADDRESS="<address7>"
+INTERNATIONAL_SUPPLIER_PRIVATEKEY="<key7>"
+
+NATIONAL_CUSTOMS_ADDRESS="<address8>"
+NATIONAL_CUSTOMS_PRIVATEKEY="<key8>"
+
+INTERNATIONAL_CUSTOMS_ADDRESS="<address9>"
+INTERNATIONAL_CUSTOMS_PRIVATEKEY="<key9>"
+
+INTERNATIONAL_CARRIER_ADDRESS="<address10>"
+INTERNATIONAL_CARRIER_PRIVATEKEY="<key10>"
 ```
-First of all, associate the blockchain address of the smart contract deployed in the previous step.
-After that line, associate private keys and addresses to the core components of MARTSIA and its actors (please find more information about their functionalities on the [MARTSIA conference paper](https://arxiv.org/abs/2303.17977) and on the [MARTSIA extended paper](https://arxiv.org/abs/2308.03791)). 
+Here we have the association between private keys and addresses to the core components of MARTSIA and its actors (please find more information about their functionalities on the [MARTSIA conference paper](https://arxiv.org/abs/2303.17977) and on the [MARTSIA extended paper](https://arxiv.org/abs/2308.03791)). 
 **Notice** that the private keys are _not_ supposed to be stored in a file in-clear in production environments. We do so in this demo for the sake of simplicity.
 
 You can find pre-built addresses and private keys among the default accounts generated within the Ganache workspace (move the focus to the Ganache workspace again to take inspiration: addresses are in clear while the associated private keys can be found by clicking on the key icons to the right).
 
-After filling in all the values, the file should look like this:
+By default, the file should look like this and should already be ready to run with the right accounts from Ganache. The only difference will be CONTRACT_ADDRESS_MARTSIA:
 ```python
 # Smart Contract Address
-CONTRACT_ADDRESS_MARTSIA="0xa0F54cd0A358F60FF8EF2992e855f12abeCdD733"
+CONTRACT_ADDRESS_MARTSIA="0x3D163a2e9AbD5142FB118C44204e9556d1a61C19"
 
 # Environment variables
 HEADER=64
@@ -60,27 +71,39 @@ SERVER_SNI_HOSTNAME="DI-Sapienza"
 
 # Names, addresses and keys
 AUTHORITY1_NAME="AUTH1"
-AUTHORITY1_ADDRESS="0x77dfDE8915394f634ec257240Bd6A87Dd57b1459"
-AUTHORITY1_PRIVATEKEY="0x03995be3e1c1341bd2c25df4f8f305d672256b100940b156e52cf714b9f4cbf6"
+AUTHORITY1_ADDRESS="0x990B35b0946844c93A5cCdB2Cf2E1bCCE775b973"
+AUTHORITY1_PRIVATEKEY="0x82edae5058787369345860519751063348d9e2f096c4900c41d4953b3158d024"
+
 AUTHORITY2_NAME="AUTH2"
-AUTHORITY2_ADDRESS="0x323109697DCE76e84EC0e18E092F6A275356E11c"
-AUTHORITY2_PRIVATEKEY="0xd59e77457edfc633317c5146c3150bc9cf623b666543bd4a7676f6333b860ca3"
+AUTHORITY2_ADDRESS="0xf7a75671d5c56e470Ef40306A0ca1E8dECd7FbF7"
+AUTHORITY2_PRIVATEKEY="0x0a59677ac470f0ca51722be4515f195a20cc72d4ec31fa456956cd3b46da763f"
+
 AUTHORITY3_NAME="AUTH3"
-AUTHORITY3_ADDRESS="0xe02fBcdFaA700148715882EdF7dfc2a701ec67Dc"
-AUTHORITY3_PRIVATEKEY="0x4afff380d4f4d870ca6b2b6255c776980b2e383417856e302a7a9fcc268d4e28"
+AUTHORITY3_ADDRESS="0x76Dd4d87d2147a076B065342D7610Fe3A55Cd248"
+AUTHORITY3_PRIVATEKEY="0xf3ab959c7e4d6803eb9783349f52e89c17546f3d9fae5d054d141bce728540ef"
+
 AUTHORITY4_NAME="AUTH4"
-AUTHORITY4_ADDRESS="0x84CD8fD118A0a4fE89fdDB6a4901D27BF14d15De"
-AUTHORITY4_PRIVATEKEY="0xe747b752faddb56eaa2a8895816d75303b0be009faea7af1328ab59dac625460"
-CERTIFIER_ADDRESS="0xAC4a60E594042d926C1Bf210f8a57923A6358531"
-CERTIFIER_PRIVATEKEY="0x0ccb80a58ec1e7cfdceeebe7213fcf5e998a30fb2120d281b0b5c14f1e49dff4"
+AUTHORITY4_ADDRESS="0x3ca857e3e6C6d7F68944C6FE7EBa6fE28D5ba1aa"
+AUTHORITY4_PRIVATEKEY="0x266e685c4d12ba5549553f1c33ac41f524104ed002c9b99dcf62bcc582d120e8"
+
+CERTIFIER_ADDRESS="0x4f21892f99a0bEC105A6c130c7B0D5613C117A11"
+CERTIFIER_PRIVATEKEY="0x0118552def9b0b3b1963d644bf7dd57456f9ae9597c227de2e1d3ba1a3fd2e74"
 
 # Addresses and private keys of the actors involved in your run below (change the actor names, if need be)
-MANUFACTURER_ADDRESS="0x3138433c81DBCCb04b9AAdBe4037Bb8A0ad23D62"
-MANUFACTURER_PRIVATEKEY="0x50f7a45b690aeb7c3a50f9e888e0f2e069ea61a5feac26c939c0458a1408c087"
-SUPPLIER1_ADDRESS="0x096B95B63A75bD7a974EEe91771Ee8ce4d13Ec51"
-SUPPLIER1_PRIVATEKEY="0x64b62e6bf2e5f71e5b7c9395d0f5a8e141933a8509e09ee943d52591795669d4"
-SUPPLIER2_ADDRESS="0xc0F578f814e763cD9A5f199edd424b938cD33bE5"
-SUPPLIER2_PRIVATEKEY="0xd2337a910cf3ef8bf10cc9c3185232304484e3896a66b8185c75e7ea5402106d"
+MANUFACTURER_ADDRESS="0x7364cc4E7F136a16a7c38DE7205B7A5b18f17258"
+MANUFACTURER_PRIVATEKEY="0x2e78ccaac0156ec23652b710c05e3076de558a12addbeb6949817b93c557e857"
+
+INTERNATIONAL_SUPPLIER_ADDRESS="0xa5B6B3729Cf8f377EF6F97d87C49661b36Ed02bB"
+INTERNATIONAL_SUPPLIER_PRIVATEKEY="0x4f81120a31e3acb68d87b242dd0076247e83d08d85cc97b1b8c395ffda9bc43d"
+
+NATIONAL_CUSTOMS_ADDRESS="0xb885E5701a3A4714799eE906f4Aa7C297f16D90a"
+NATIONAL_CUSTOMS_PRIVATEKEY="0xc0df5489a93d9d82a624a789e70fd00fa2c15b4187102a4494d4a2b65b243531"
+
+INTERNATIONAL_CUSTOMS_ADDRESS="0x0882271d553738aB2b238F7a95fa7Ce0DE171EF5"
+INTERNATIONAL_CUSTOMS_PRIVATEKEY="0xb1f87da1bf859936ce7baebc40a8cd309c13eaef22769538510e6ea0a5b64a61"
+
+INTERNATIONAL_CARRIER_ADDRESS="0xaA799c5cF973b4efe8386D4AcEfdAa2BF8e76Ab3"
+INTERNATIONAL_CARRIER_PRIVATEKEY="0x79b5e533324a3a7273616c4586959d9fc78723c1036e86ca1a9c3aaaef6953e2"
 ```
 **NOTE** This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
 The constants associated with the actors are all in the form `<ACTOR>_ADDRESS` and `<ACTOR>_PRIVATEKEY`.
