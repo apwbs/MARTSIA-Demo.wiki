@@ -140,7 +140,7 @@ edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
 ```
 
 To initialize MARTSIA using the `roles.json` file in the `MARTSIA-demo/json_files` folder, run 
-the following command from the `MARTSIA-demo/sh_files` folder. \
+the following command from the `MARTSIA-demo/sh_files` folder.
 
 ```terminal
 edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certifications.sh --input ../json_files/roles.json
@@ -167,7 +167,7 @@ The registration of the actors’ metadata triggers the start of a new process i
 ```
 process instance id: 14925635490112570688
 ```
-The process instance identifier will be added automatically to the `MARTSIA-demo/src/.env` file.
+The process instance identifier will be automatically added to the "MARTSIA-demo/src/.env" file.
 
 ## Authorities initialization
 To initialize the authorities, move to "MARTSIA-demo/sh_files" from a regular console (not inside the container), and execute the following command:
@@ -177,7 +177,7 @@ edo@ubuntu-home/MARTSIA-demo/sh_files:~$ ./authorities.sh
 
 This script will start "n" consoles, depending on how many authorities there are. At the end of this operation, all the authorities will be initialized and ready to answer for request partial decryption keys from the actors.
 
-.You should see the authority servers up and running, listening for partial decryption keys requests like this:
+You should see the authority servers up and running, listening for partial decryption keys requests like this:
 ```
 [STARTING] server is starting...
 [LISTENING] Server is listening on 192.168.1.21
