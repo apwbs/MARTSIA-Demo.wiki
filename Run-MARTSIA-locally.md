@@ -178,7 +178,7 @@ The registration of the actors’ metadata triggers the start of a new process i
 ```
 process instance id: 14925635490112570688
 ```
-The process instance identifier will be automatically added to the "MARTSIA-demo/src/.env" file.
+The process instance identifier will be automatically added to the `MARTSIA-demo/src/.env` file.
 
 ## Authorities initialization
 To initialize the authorities, move to "MARTSIA-demo/sh_files" from a regular console (not inside the container), and execute the following command
