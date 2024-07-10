@@ -58,7 +58,7 @@ INTERNATIONAL_CARRIER_PRIVATEKEY="<key10>"
 Here we have the association between private keys and addresses to the core components of MARTSIA and its actors (please find more information about their functionalities on the [MARTSIA conference paper](https://arxiv.org/abs/2303.17977) and on the [MARTSIA extended paper](https://arxiv.org/abs/2308.03791)). 
 **Notice** that the private keys are _not_ supposed to be stored in a file in-clear in production environments. We do so in this demo for the sake of simplicity.
 
-By default, the file should look like this and should already be ready to run with the right accounts from Ganache. The only difference should be the parameter "CONTRACT_ADDRESS_MARTSIA". If you chose another "Common Name" during the generation of the SSL Certificates for the server, you need to change also the "SERVER_SNI_HOSTNAME" parameter.
+By default, the file should look like this and, if you chose the simplified startup, should already be ready to run with the right accounts from Ganache. The only difference should be the parameter "CONTRACT_ADDRESS_MARTSIA". If you chose another "Common Name" during the generation of the SSL Certificates for the server, you need to change also the "SERVER_SNI_HOSTNAME" parameter.
 ```python
 # Smart Contract Address
 CONTRACT_ADDRESS_MARTSIA="0x3D163a2e9AbD5142FB118C44204e9556d1a61C19"
@@ -106,7 +106,7 @@ INTERNATIONAL_CARRIER_PRIVATEKEY="0x79b5e533324a3a7273616c4586959d9fc78723c1036e
 This pre-built addresses and private keys are from the accounts generated within the Ganache workspace from the Mnemonic entered before (addresses are in clear while the associated private keys can be found by clicking on the key icons to the right).
 
 The constants associated with the actors are all in the form `<ACTOR>_ADDRESS` and `<ACTOR>_PRIVATEKEY`.
-If you wish to customize the system, change the number of authorities or the actors , you need to provide for each role a configuration key/value pair from Ganache as above.
+If you chose the standard start-up or you wish to customize the system, for example change the number of authorities or the actors , you need to provide for each role a configuration key/value pair from Ganache as described above.
 
 To conclude, move to the `MARTSIA-demo/sh_files` within your container and run
 ```terminal
