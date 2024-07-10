@@ -110,7 +110,7 @@ INTERNATIONAL_CARRIER_PRIVATEKEY="0x79b5e533324a3a7273616c4586959d9fc78723c1036e
 ```
 These pre-built addresses and private keys are from the accounts generated within the Ganache workspace from the Mnemonic of the simplified start-up.
 
-If you chose the standard start-up or you wish to customize the system, for example change the number of authorities or the actors, you need to provide for each role a configuration key/value pair from Ganache as described above. In Ganache, you can find the addresses in clear and the associated private keys can be found by clicking on the key icons to the right. This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
+If you chose the standard start-up or you wish to customize the system, for example change the number of authorities or the actors, you need to provide for each role a configuration key/value pair from Ganache as described above. In Ganache, the addresses are in clear and the associated private keys can be found by clicking on the key icons to the right. This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
 
 To conclude, move to the `MARTSIA-demo/sh_files` within your container and run
 ```terminal
