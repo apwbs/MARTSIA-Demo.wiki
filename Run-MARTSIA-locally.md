@@ -107,8 +107,7 @@ This pre-built addresses and private keys are from the accounts generated within
 
 The constants associated with the actors are all in the form `<ACTOR>_ADDRESS` and `<ACTOR>_PRIVATEKEY`.
 
-If you chose the standard start-up or you wish to customize the system, for example change the number of authorities or the actors , you need to provide for each role a configuration key/value pair from Ganache as described above.
-*NOTE* This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
+If you chose the standard start-up or you wish to customize the system, for example change the number of authorities or the actors, you need to provide for each role a configuration key/value pair from Ganache as described above. This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
 
 To conclude, move to the `MARTSIA-demo/sh_files` within your container and run
 ```terminal
