@@ -122,8 +122,10 @@ edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh reset_db.sh
 ```
 
 ## Initialize the MARTSIA application
+
+
 Every time you wish to play with MARTSIA, a terminal with the container instance up and running is necessary.
-We need to run:
+If you do not have any opened container, neither IPFS, execute this command and perform the actions above:
 ```terminal
 edo@ubuntu-home:~$ docker start martsia_ethereum_container && docker attach martsia_ethereum_container
 ```
@@ -137,6 +139,11 @@ where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/ap
 If you encounter a permission error, re-run:
 ```terminal
 edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
+```
+
+Then, open a new terminal and type
+```terminal
+edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
 
 To initialize MARTSIA using the `roles.json` file in the `MARTSIA-demo/json_files` folder, run 
