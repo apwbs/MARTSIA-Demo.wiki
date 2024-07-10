@@ -241,12 +241,7 @@ accesses the documents. To simplify those steps we merged them together in a sin
 edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
 
-Move to `MARTSIA-demo/` and create a folder that is going to contain the output files. For this example, run
-```terminal
-edo@docker-container:/MARTSIA-demo/#:~$ mkdir output_files
-```
-
-Then from the sh_folder run:
+Move to `MARTSIA-demo/` and run:
 ```terminal
 edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh decipher.sh --message_id $MESSAGE_ID --slice_id $SLICE_ID --requester_name $READER_NAME --output_folder $PATH_TO_OUTPUT_FOLDER
 ```
