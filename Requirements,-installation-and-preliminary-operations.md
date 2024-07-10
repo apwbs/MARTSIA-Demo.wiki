@@ -114,7 +114,7 @@ For this tutorial, you can initiate Ganache in two ways:
 
 1) Simplified start-up: go to the 'ACCOUNTS & KEYS' section and enter the Mnemonic `control pulse code indoor off imitate uncover lesson fragile isolate fault blast`. In this way, you will not have to perform a cumbersome step of copying and pasting public and private keys afterwards
 
-2) Standard start-up: start Ganache without setting any options. Further copy-and-paste steps for public and private keys will be required afterwards.
+2) Standard start-up: start Ganache without setting any options. Further copy-and-paste steps for public and private keys will be required afterwards
 
 Finally click on 'START' in the top right-hand corner to launch Ganache.
 
