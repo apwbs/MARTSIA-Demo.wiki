@@ -4,8 +4,7 @@
 - [Access to data](#access-to-data)
 
 ## Set the environment
-After deploying the contract, move to the `MARTSIA-demo/src` folder.
-Here, open the .env file with a text editor as follows
+After deploying the contract, move to the `MARTSIA-demo/src` folder and open the .env file with a text editor as follows
 ```terminal
 edo@docker-container:/MARTSIA-demo/src#:~$ nano .env
 ```
