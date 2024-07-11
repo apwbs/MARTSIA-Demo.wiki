@@ -229,7 +229,7 @@ message id: 10136057625040568760
 ipfs hash: QmTZGG1upERrfc2zFENB3LsSmnmjx9vTFehGFwNU3z5BEp
 tx_hash: 0x835e3b46d75ea6cebb695d01a308837691a4dbf01cef922bae8e62aad25d94d9
 ```
-If you wish, you can keep somewhere the message ID (henceforth, `$MESSAGE_ID`) and the slice IDs (henceforth, `$SLICE_ID)` to decipher them afterwards. Otherwise, you will be able to decipher directly using file names as an option for the slice and 'last_message_id' as an option for message_id.
+If you wish, you can keep somewhere the message ID (henceforth, `$MESSAGE_ID`) and the slice IDs (henceforth, `$SLICE_ID)` to decipher them afterwards. Otherwise, you will be able to decipher directly using file names as an option for the slices and 'last_message_id' as an option for message_id.
 
 If you want to see the encrypted document stored on IPFS, run the following command from within a terminal that has an open container
 ```terminal
