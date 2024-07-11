@@ -259,7 +259,7 @@ edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh decipher.sh --message_id $MES
 
 For example 
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh decipher.sh --message_id last_message_id --slice_id slice1 --requester_name INTERNATIONAL_SUPPLIER --output_folder ../output_files/
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh decipher.sh --message_id last_message_id --slice_id slice1 --requester_name MANUFACTURER --output_folder ../output_files/
 ```
 If the policy allows it, you will see the requested item in clear in the output folder you specified. 
 
