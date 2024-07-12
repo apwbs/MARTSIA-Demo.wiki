@@ -146,6 +146,7 @@ If you encounter a permission error, re-run
 ```terminal
 edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
 ```
+or create a docker group to solve the problem once and for all following [this docker documentation](https://docs.docker.com/engine/install/linux-postinstall/).
 
 Then, open a new terminal and type
 ```terminal
