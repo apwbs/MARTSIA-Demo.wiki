@@ -246,9 +246,7 @@ It is absolutely incomprehensible, isn't it?
 
 
 ## Access to data
-This last step can be seen as two separated parts. The first part is where a reader asks the authorities the part of the final decryption key (partial decryption key) that 
-that particular authority can generate. The second one is where the reader merges all the partial keys to generate the final decryption key and with that key 
-accesses the documents. To simplify these steps we merged them together in a single command.
+This last step can be seen as two separated phases. First, the reader asks each authority for the portion of the final decryption key (partial decryption key) that they are responsible for generating. In the second phase, the reader merges all the partial keys to create the final decryption key, enabling access to the documents To simplify these steps we merged them together in a single command.
 
  To read the decrypted data, if needed, open a new terminal with 
 ```terminal
