@@ -164,16 +164,16 @@ You can find the following set of default roles in `MARTSIA-demo/json_files/role
 ```
 If you defined in the `.env` file different actors or you want to change these attributes, feel free to edit this file.
 
-To initialize MARTSIA using the `roles.json` file in the `MARTSIA-demo/json_files` folder, run 
-the following command from the `MARTSIA-demo/sh_files` folder
+To initialize MARTSIA using a custom metadata file (say, `$CUSTOM_FILE`), run the following command from the `MARTSIA-demo/sh_files` folder
+
+```terminal
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certifications.sh --input $CUSTOM_FILE
+```
+
+For example, we initialize MARTSIA using the `roles.json` file in the `MARTSIA-demo/json_files` folder
 
 ```terminal
 edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certifications.sh --input ../json_files/roles.json
-```
-
-Should you have defined a custom metadata file (say, `$CUSTOM_FILE`), give this command to the terminal
-```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certifications.sh --input $CUSTOM_FILE
 ```
 
 This command stores on chain the necessary metadata about all the readers, including their attributes and blockchain account addresses.
