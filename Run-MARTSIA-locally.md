@@ -130,7 +130,6 @@ edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh reset_db.sh
 
 ## Initialize the MARTSIA application
 
-
 Every time you wish to play with MARTSIA, a terminal with the container instance up and running is necessary.
 If you do not have any opened container, neither IPFS, execute this command and perform the actions above:
 ```terminal
@@ -153,6 +152,18 @@ Then, open a new terminal and type
 edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
 
+You can find the following set of default roles in `MARTSIA-demo/json_files/roles.json`
+```json
+{
+    "MANUFACTURER": "MANUFACTURER@AUTH1",
+    "INTERNATIONAL_SUPPLIER": ["INTERNATIONAL@AUTH2", "SUPPLIER@AUTH3", "SUPPLIER@AUTH4"],
+    "NATIONAL_CUSTOMS": ["CUSTOMS@AUTH1", "CUSTOMS@AUTH4"],
+    "INTERNATIONAL_CUSTOMS": ["CUSTOMS@AUTH1", "INTERNATIONAL@AUTH2"],
+    "INTERNATIONAL_CARRIER": ["INTERNATIONAL@AUTH3", "CARRIER@AUTH2"]
+}
+```
+If you defined in the `.env` file different actors or you want to change these attributes, feel free to edit this file.
+
 To initialize MARTSIA using the `roles.json` file in the `MARTSIA-demo/json_files` folder, run 
 the following command from the `MARTSIA-demo/sh_files` folder
 
@@ -166,17 +177,7 @@ edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certifications.sh --input $CU
 ```
 
 This command stores on chain the necessary metadata about all the readers, including their attributes and blockchain account addresses.
-You can find the following set of default values in `MARTSIA-demo/json_files/roles.json`
-```json
-{
-    "MANUFACTURER": "MANUFACTURER@AUTH1",
-    "INTERNATIONAL_SUPPLIER": ["INTERNATIONAL@AUTH2", "SUPPLIER@AUTH3", "SUPPLIER@AUTH4"],
-    "NATIONAL_CUSTOMS": ["CUSTOMS@AUTH1", "CUSTOMS@AUTH4"],
-    "INTERNATIONAL_CUSTOMS": ["CUSTOMS@AUTH1", "INTERNATIONAL@AUTH2"],
-    "INTERNATIONAL_CARRIER": ["INTERNATIONAL@AUTH3", "CARRIER@AUTH2"]
-}
-```
-If you defined in the `.env` file different actors or you want to change these attributes, feel free to edit this file.
+
 
 The registration of the actors’ metadata triggers the start of a new process instance. You should read among the output lines something like the following
 ```
