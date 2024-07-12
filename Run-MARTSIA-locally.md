@@ -113,7 +113,7 @@ On the other hand, if you choose the standard start-up, you need to provide for 
 
 Here, if you want, you can customize the system, for example change the number of authorities or the actors.
 
-If you chose another "Common Name" during the generation of the SSL Certificates for the server, you need to change the value of the "SERVER_SNI_HOSTNAME" parameter.
+If you chose another "Common Name" during the [generation of the SSL Certificates for the server](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#generate-the-ssl-certificates), you need to change the value of the "SERVER_SNI_HOSTNAME" parameter.
 
 To conclude, move to the `MARTSIA-demo/sh_files` within your container and run
 ```terminal
