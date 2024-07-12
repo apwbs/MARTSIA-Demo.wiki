@@ -176,7 +176,7 @@ You can find the following set of default values in `MARTSIA-demo/json_files/rol
     "INTERNATIONAL_CARRIER": ["INTERNATIONAL@AUTH3", "CARRIER@AUTH2"]
 }
 ```
-If you defined in the dotenv different actors or you want to change these attributes, you can edit this file.
+If you defined in the `.env` file different actors or you want to change these attributes, feel free to edit this file.
 
 The registration of the actors’ metadata triggers the start of a new process instance. You should read among the output lines something like the following
 ```
