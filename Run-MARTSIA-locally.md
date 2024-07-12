@@ -109,7 +109,7 @@ These pre-built addresses and private keys are from the accounts generated withi
 
 If you chose the simplified start-up, it should already be ready to run with the right accounts from Ganache. The only difference should be the value of the parameter "CONTRACT_ADDRESS_MARTSIA". 
 
-On the other hand, if you chose the standard start-up, you need to provide for each role a configuration key/value pair from Ganache as described above. In Ganache, the addresses are in clear and the associated private keys can be found by clicking on the key icons to the right. This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
+On the other hand, if you chose the standard start-up, you need to provide for each role a configuration key/value pair from Ganache. In Ganache, the addresses are in clear and the associated private keys can be found by clicking on the key icons to the right. This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
 
 Here, if you want, you can customize the system, for example change the number of authorities or the actors.
 
