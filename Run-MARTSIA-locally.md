@@ -192,7 +192,7 @@ edo@ubuntu-home/MARTSIA-demo/sh_files:~$ bash authorities.sh
 
 This script will start "n" consoles, depending on how many authorities there are. At the end of this operation, all the authorities will be initialized and ready to answer for request partial decryption keys from the actors.
 
-You should see the authority servers up and running, listening for partial decryption keys requests like this (the IP could be different)
+You should see the authority servers up and running, listening for partial decryption keys requests like this (the IP could be different):
 ```
 [STARTING] server is starting...
 [LISTENING] Server is listening on 192.168.1.21
