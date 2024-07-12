@@ -152,7 +152,7 @@ Then, open a new terminal and type
 edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
 
-You can find the following set of default roles in `MARTSIA-demo/json_files/roles.json`
+You can find the following set of default roles in `MARTSIA-demo/json_files/roles.json`:
 ```json
 {
     "MANUFACTURER": "MANUFACTURER@AUTH1",
