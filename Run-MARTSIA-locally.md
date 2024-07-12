@@ -61,7 +61,6 @@ The constants associated with the actors are all in the form `<ACTOR>_ADDRESS` a
 **Notice** that the private keys are _not_ supposed to be stored in a file in-clear in production environments. We do so in this demo for the sake of simplicity.
 
 By default, the file should appear as follows. If you chose the simplified startup, it should already be ready to run with the right accounts from Ganache. The only difference should be the value of the parameter "CONTRACT_ADDRESS_MARTSIA". 
-
 If you chose another "Common Name" during the generation of the SSL Certificates for the server, you need to change the value of the "SERVER_SNI_HOSTNAME" parameter.
 ```python
 # Smart Contract Address
