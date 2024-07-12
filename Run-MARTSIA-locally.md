@@ -245,7 +245,7 @@ For example: `ipfs cat QmTZGG1upERrfc2zFENB3LsSmnmjx9vTFehGFwNU3z5BEp`.
 It is absolutely incomprehensible, isn't it?
 
 
-### Access to data
+## Access to data
 This last step can be seen as two separated parts. The first one is where a reader asks the authorities the part of the final decryption key (partial decryption key) that 
 that particular authority can generate. The second part is where the reader merges all the partial keys to generate the final decryption key and with that key 
 accesses the documents. To simplify these steps we merged them together in a single command.
