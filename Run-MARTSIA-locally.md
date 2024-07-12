@@ -224,7 +224,7 @@ For example, we make the INTERNATIONAL_SUPPLIER actor request the encryption of 
 ```terminal
 edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh cipher.sh --sender_name INTERNATIONAL_SUPPLIER --input ../input_files/ --policies ../json_files/policies.json
 ```
-In the terminal where the INTERNATIONAL_SUPPLIER is running you can see the id's associated to every file (in the MARTSIA context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example
+In the terminal where the INTERNATIONAL_SUPPLIER is running you can see the id's associated to every file (in the MARTSIA context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
 ```
 slice id export_document_slice1.pdf: 10965784126362483592
 slice id export_document_slice2.pdf: 11205656448068653371
