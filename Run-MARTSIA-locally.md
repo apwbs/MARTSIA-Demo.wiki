@@ -203,7 +203,7 @@ You should leave them in IDLE.
 ## Document ciphering
 The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `MARTSIA-demo/input_files` folder, where four example items are preloaded (`export_document_slice1.pdf`, `export_document_slice2.pdf`, `export_document_slice3.pdf` and `export_document_slice4.pdf`).
 
-A set of default policies to access the items is saved in the `MARTSIA-demo/json_files/policies.json` file
+A set of default policies to access the items is saved in the `MARTSIA-demo/json_files/policies.json` file:
 ```json
 {
     "export_document_slice1.pdf": "(CUSTOMS@AUTH1 or ((SUPPLIER@AUTH3 and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1 or (CARRIER@AUTH2 and INTERNATIONAL@AUTH3)))",
