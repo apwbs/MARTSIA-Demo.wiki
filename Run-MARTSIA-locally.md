@@ -60,8 +60,7 @@ The constants associated with the actors are all in the form `<ACTOR>_ADDRESS` a
 
 **Notice** that the private keys are _not_ supposed to be stored in a file in-clear in production environments. We do so in this demo for the sake of simplicity.
 
-By default, the file should appear as follows. If you chose the simplified startup, it should already be ready to run with the right accounts from Ganache. The only difference should be the value of the parameter "CONTRACT_ADDRESS_MARTSIA". 
-If you chose another "Common Name" during the generation of the SSL Certificates for the server, you need to change the value of the "SERVER_SNI_HOSTNAME" parameter.
+By default, the file should appear as follows
 ```python
 # Smart Contract Address
 CONTRACT_ADDRESS_MARTSIA="0x3D163a2e9AbD5142FB118C44204e9556d1a61C19"
@@ -108,9 +107,13 @@ INTERNATIONAL_CARRIER_PRIVATEKEY="0x79b5e533324a3a7273616c4586959d9fc78723c1036e
 ```
 These pre-built addresses and private keys are from the accounts generated within the Ganache workspace from the Mnemonic of the simplified start-up.
 
-Here, if you want, you can customize the system, for example change the number of authorities or the actors.
+If you chose the simplified start-up, it should already be ready to run with the right accounts from Ganache. The only difference should be the value of the parameter "CONTRACT_ADDRESS_MARTSIA". 
 
 On the other hand, if you chose the standard start-up, you need to provide for each role a configuration key/value pair from Ganache as described above. In Ganache, the addresses are in clear and the associated private keys can be found by clicking on the key icons to the right. This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
+
+Here, if you want, you can customize the system, for example change the number of authorities or the actors.
+
+If you chose another "Common Name" during the generation of the SSL Certificates for the server, you need to change the value of the "SERVER_SNI_HOSTNAME" parameter.
 
 To conclude, move to the `MARTSIA-demo/sh_files` within your container and run
 ```terminal
