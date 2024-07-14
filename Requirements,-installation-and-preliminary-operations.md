@@ -116,7 +116,7 @@ For this tutorial, you can initiate Ganache in two ways:
 
 2) **Standard start-up**: start Ganache without setting any options. Further copy-and-paste steps for addresses and private keys will be required afterwards
 
-Finally click on 'START' in the top right-hand corner to launch Ganache.
+Finally click on 'START' in the top right-hand corner to launch Ganache. Keep the Ganache console and its GUI open for the upcoming steps.
 
 The following commands should work without any issues, but if you encounter some IP address or PORT problems, copy the IP of the RPC SERVER, the PORT NUMBER and the NETWORK ID variables (you can see them in the top header of the window, e.g., `127.0.0.1` in `HTTP://127.0.0.1:7545` for the RCP SERVER, `7545` for the PORT NUMBER and `5777` for the NETWORK ID) in the `module.exports[networks][development][host]` configuration value of the `$PATH_TO_REPO_FOLDER/MARTSIA-demo/blockchain/truffle-config.js` file (lines 93, 94, 95).
 
