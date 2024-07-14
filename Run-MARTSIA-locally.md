@@ -123,7 +123,7 @@ In this manner, we create the auxiliary relational tables to store temporary dat
 
 Let this service instance run on its own. We are not going to meddle with it for a while.
 
-If you ever wish to reset all the auxiliary relational tables to start from scratch you can run the following command
+If you ever wish to reset all the auxiliary relational tables to start from scratch you can run, the following command
 ```terminal
 edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh reset_db.sh
 ```
@@ -141,13 +141,13 @@ edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
 ```
 or create a docker group to solve the problem once and for all following [this docker documentation](https://docs.docker.com/engine/install/linux-postinstall/).
 
-NOTE: If you closed the Ganache workspace, you also need to restart it. Navigate to the Ganache folder with a new terminal and run
+**NOTE**: If you closed Ganache, you also need to restart it and keep the Ganache console and its GUI open. Navigate to the Ganache folder within a default terminal and run
 ```terminal
 edo@ubuntu-home:~$ ./$GANACHE_FILE
 ```
-where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#set-up-the-smart-contract).
+where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#set-up-the-smart-contract) and open the [previously created workspace](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache).
 
-Then, open a new terminal and type
+Then, open a new default terminal and run a new docker instance with
 ```terminal
 edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
@@ -164,7 +164,7 @@ You can find the following set of default roles in `MARTSIA-demo/json_files/role
 ```
 If you defined in the `.env` file different actors or you want to change these attributes, feel free to edit this file.
 
-To initialize MARTSIA using a custom metadata file (say, `$CUSTOM_FILE`), run the following command from the `MARTSIA-demo/sh_files` folder
+To initialize MARTSIA using a custom metadata file (say, `$CUSTOM_FILE`), within the docker container, run the following command from the `MARTSIA-demo/sh_files` folder
 
 ```terminal
 edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certifications.sh --input $CUSTOM_FILE
@@ -197,8 +197,7 @@ You should see the authority servers up and running, listening for partial decry
 [STARTING] server is starting...
 [LISTENING] Server is listening on 192.168.1.21
 ```
-You should leave them in IDLE.
-
+You should leave the consoles in IDLE.
 
 ## Document ciphering
 The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `MARTSIA-demo/input_files` folder, where four example items are preloaded (`export_document_slice1.pdf`, `export_document_slice2.pdf`, `export_document_slice3.pdf` and `export_document_slice4.pdf`).
@@ -213,18 +212,18 @@ A set of default policies to access the items is saved in the `MARTSIA-demo/json
 }
 
 ```
-You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in the [demo paper](https://arxiv.org/abs/2405.04152). We shall refer to the policy file as `$POLICIES_FILE`.
+You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in [this paper](https://arxiv.org/abs/2303.17977). We shall refer to the policy file as `$POLICIES_FILE`.
 
 
 To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a docker instance within `MARTSIA-demo/sh_files`
 ```terminal
 edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh cipher.sh --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
-For example, we make the INTERNATIONAL_SUPPLIER actor request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies with the following command 
+For example, we make the "INTERNATIONAL_SUPPLIER" actor request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies with the following command 
 ```terminal
 edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh cipher.sh --sender_name INTERNATIONAL_SUPPLIER --input ../input_files/ --policies ../json_files/policies.json
 ```
-In the terminal where the INTERNATIONAL_SUPPLIER is running you can see the id's associated to every file (in the MARTSIA context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
+In the terminal where the "INTERNATIONAL_SUPPLIER" is running you can see the id's associated to every file (in the MARTSIA context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
 ```
 slice id export_document_slice1.pdf: 10965784126362483592
 slice id export_document_slice2.pdf: 11205656448068653371
@@ -234,9 +233,9 @@ message id: 10136057625040568760
 ipfs hash: QmTZGG1upERrfc2zFENB3LsSmnmjx9vTFehGFwNU3z5BEp
 tx_hash: 0x835e3b46d75ea6cebb695d01a308837691a4dbf01cef922bae8e62aad25d94d9
 ```
-If you wish, you can keep somewhere the message ID (henceforth, `$MESSAGE_ID`) and the slice IDs (henceforth, `$SLICE_ID)` to decipher them afterwards. Otherwise, there is an easier way to decipher explained later.
+If you wish, you can keep somewhere the message ID (henceforth, `$MESSAGE_ID`) and the slice IDs (henceforth, `$SLICE_ID)` to decipher the documents later. Alternatively, a simpler method for deciphering will be explained later.
 
-If you want to see the encrypted document stored on IPFS, run the following command from within a terminal that has an open container
+If you want to see the encrypted document stored on IPFS, from within a terminal that has an open container, run the following command
 ```terminal
 edo@docker-container:~$ ipfs cat $IPFS_HASH
 ```
@@ -249,7 +248,7 @@ It is absolutely incomprehensible, isn't it?
 ## Access to data
 This last step can be seen as two separated phases. First, the reader asks each authority for the portion of the final decryption key (partial decryption key) that they are responsible for generating. In the second phase, the reader merges all the partial keys to create the final decryption key, enabling access to the documents. To simplify these steps we merged them together in a single command.
 
- To read the decrypted data, if needed, open a new terminal with 
+ To read the decrypted data, if needed, open a new docker instance with 
 ```terminal
 edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
@@ -258,7 +257,7 @@ Move to `MARTSIA-demo/sh_files` and run
 ```terminal
 edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh decipher.sh --message_id $MESSAGE_ID --slice_id $SLICE_ID --requester_name $READER_NAME --output_folder $PATH_TO_OUTPUT_FOLDER
 ```
-`$MESSAGE_ID` is the identifier of the message and `$SLICE_ID` the item you wish to inspect. As mentioned earlier, for simplicity, in this Demo, the `$MESSAGE_ID` can be specified with the numeric identifier itself or directly with "last_message_id". The `$SLICE_ID` instead can be provided again as the numeric identifier, as "sliceX" where X is the slice number or directly by the name of the file encrypted. `$READER_NAME` instead is the name of the reader who is performing the action.
+`$MESSAGE_ID` is the identifier of the message and `$SLICE_ID` the item you wish to inspect. As mentioned earlier, for simplicity, in this demo, the `$MESSAGE_ID` can be specified with the numeric identifier itself or directly with the string "last_message_id". The `$SLICE_ID` instead can be provided again as numeric identifier, as "sliceX" where X is the slice number or directly by the name of the file encrypted. `$READER_NAME` instead is the name of the reader who is performing the action.
 
 For example 
 ```terminal
