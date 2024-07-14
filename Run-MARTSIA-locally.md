@@ -105,11 +105,11 @@ INTERNATIONAL_CUSTOMS_PRIVATEKEY="0xb1f87da1bf859936ce7baebc40a8cd309c13eaef2276
 INTERNATIONAL_CARRIER_ADDRESS="0xaA799c5cF973b4efe8386D4AcEfdAa2BF8e76Ab3"
 INTERNATIONAL_CARRIER_PRIVATEKEY="0x79b5e533324a3a7273616c4586959d9fc78723c1036e86ca1a9c3aaaef6953e2"
 ```
-These pre-built addresses and private keys are from the accounts generated within the Ganache workspace from the Mnemonic of the simplified start-up.
+These pre-built addresses and private keys are from the accounts generated within the Ganache workspace from the Mnemonic of the [simplified start-up](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache).
 
-If you choose the simplified start-up, it should already be ready to run with the right accounts from Ganache. The only difference should be the value of the parameter "CONTRACT_ADDRESS_MARTSIA". 
+If you choose the [simplified start-up](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache), it should already be ready to run with the right accounts from Ganache. The only difference should be the value of the parameter "CONTRACT_ADDRESS_MARTSIA". 
 
-On the other hand, if you choose the standard start-up, you need to modify the file and provide for each role a configuration address/key pair from Ganache. In Ganache, the addresses are in clear and the associated private keys can be found by clicking on the key icons to the right. This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
+On the other hand, if you choose the [standard start-up](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache), you need to modify the file and provide for each role a configuration address/key pair from Ganache. In Ganache, the addresses are in clear and the associated private keys can be found by clicking on the key icons to the right. This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
 
 Here, if you want, you can customize the system, for example change the number of authorities or the actors.
 
@@ -135,18 +135,17 @@ If you do not have any opened container, neither IPFS, execute this command and 
 ```terminal
 edo@ubuntu-home:~$ docker start martsia_ethereum_container && docker attach martsia_ethereum_container
 ```
-
-NOTE: You also need to restart Ganache if you closed it. Navigate to the Ganache folder with a new terminal and run
-```terminal
-edo@ubuntu-home:~$ ./$GANACHE_FILE
-```
-where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#set-up-the-smart-contract).
-
 If you encounter a permission error, re-run
 ```terminal
 edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
 ```
 or create a docker group to solve the problem once and for all following [this docker documentation](https://docs.docker.com/engine/install/linux-postinstall/).
+
+NOTE: If you closed the Ganache workspace, you also need to restart it. Navigate to the Ganache folder with a new terminal and run
+```terminal
+edo@ubuntu-home:~$ ./$GANACHE_FILE
+```
+where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#set-up-the-smart-contract).
 
 Then, open a new terminal and type
 ```terminal
