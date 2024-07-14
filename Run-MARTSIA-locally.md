@@ -131,7 +131,7 @@ edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh reset_db.sh
 ## Initialize the MARTSIA application
 
 Every time you wish to play with MARTSIA, a terminal with the container instance up and running is necessary.
-If you do not have any opened container, neither IPFS, execute this command and perform the actions above:
+If you do not have any opened container, neither IPFS, execute this command and **perform the actions above**:
 ```terminal
 edo@ubuntu-home:~$ docker start martsia_ethereum_container && docker attach martsia_ethereum_container
 ```
