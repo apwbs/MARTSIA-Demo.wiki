@@ -141,7 +141,7 @@ edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
 ```
 or create a docker group to solve the problem once and for all following [this docker documentation](https://docs.docker.com/engine/install/linux-postinstall/).
 
-**NOTE**: If you closed Ganache, you also need to restart it and keep the Ganache console and its GUI open. Navigate to the Ganache folder within a default terminal and run
+**NOTE**: If you closed Ganache, you also need to restart it and keep the Ganache console and its GUI open. Within a default terminal, navigate to the Ganache folder and run
 ```terminal
 edo@ubuntu-home:~$ ./$GANACHE_FILE
 ```
