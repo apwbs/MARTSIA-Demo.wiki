@@ -147,7 +147,7 @@ edo@ubuntu-home:~$ ./$GANACHE_FILE
 ```
 where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#set-up-the-smart-contract) and open the [previously created workspace](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache).
 
-Then, open a new default terminal and run a new docker instance with
+Then, run a new docker instance with
 ```terminal
 edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
