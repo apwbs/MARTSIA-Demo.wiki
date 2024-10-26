@@ -107,7 +107,6 @@ edo@ubuntu-home:/GANACHE_DIR#:~$ ./$GANACHE_FILE
 ```
 A new Ganache instance should be running now. 
 
-### Deploy the smart contract locally on Ganache
 Now click 'NEW WORKSPACE' and choose a name of your choice.
 
 For this tutorial, you can initiate Ganache in two ways:
