@@ -1,6 +1,6 @@
 - [Start the Docker container](#start-the-docker-container)
 - [Generate the SSL Certificates](#generate-the-ssl-certificates)
-- [Set up the blockchain](#set-up-the-smart-contract)
+- [Set up the blockchain](#set-up-the-blockchain)
 
 All the following steps have been tested with a machine equipped with a Linux (Ubuntu) operating system distribution. If you use another OS and face some issues, please do not hesitate to contact [edoardo.marangone@uniroma1.it](mailto:edoardo.marangone@uniroma1.it) for help. 
 
