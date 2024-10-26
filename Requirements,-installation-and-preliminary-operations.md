@@ -1,6 +1,6 @@
 - [Start the Docker container](#start-the-docker-container)
 - [Generate the SSL Certificates](#generate-the-ssl-certificates)
-- [Set up the smart contract](#set-up-the-smart-contract)
+- [Set up the blockchain](#set-up-the-smart-contract)
 
 All the following steps have been tested with a machine equipped with a Linux (Ubuntu) operating system distribution. If you use another OS and face some issues, please do not hesitate to contact [edoardo.marangone@uniroma1.it](mailto:edoardo.marangone@uniroma1.it) for help. 
 
@@ -95,7 +95,7 @@ Common Name (e.g. server FQDN or YOUR name) []:CS-Uniroma1
 Email Address []:cs@uniroma1.it
 ```
 
-## Set up the smart contract
+## Set up the blockchain
 ### Download and launch Ganache
 [Download Ganache](https://archive.trufflesuite.com/ganache/) in a directory of your choice (from now on, `$GANACHE_DIR`). The downloaded file is an app-image executable (e.g., `ganache-2.7.1-linux-x86_64.AppImage`; we will refer to it as `$GANACHE_FILE`). Open a new _simple_ terminal (no need to be in a container here!) and run the following: 
 ```terminal
