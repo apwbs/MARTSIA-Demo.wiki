@@ -4,7 +4,7 @@
 - [Access to data](#access-to-data)
 
 ## Set the environment
-After deploying the contract, move to the `MARTSIA-demo/src` folder and open the .env file with a text editor as follows
+Move to the `MARTSIA-demo/src` folder and open the .env file with a text editor as follows
 ```terminal
 edo@docker-container:/MARTSIA-demo/src#:~$ nano .env
 ```
@@ -117,9 +117,10 @@ If you chose another "Common Name" during the [generation of the SSL Certificate
 
 To conclude, move to the `MARTSIA-demo/sh_files` within your container and run
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh db_and_IPFS.sh
+edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh deployment_DB_IPFS.sh
 ``` 
-In this manner, we create the auxiliary relational tables to store temporary data (yellow pages, seeds, RSA private keys, etc.) and we start IPFS.
+
+In this manner, we deploy the smart contract on Ganache, we create the auxiliary relational tables to store temporary data (yellow pages, seeds, RSA private keys, etc.) and we start IPFS.
 
 Let this service instance run on its own. We are not going to meddle with it for a while.
 
