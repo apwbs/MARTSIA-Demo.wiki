@@ -1,5 +1,5 @@
 - [Set the environment](#set-the-environment)
-- [Initialize the MARTSIA-EVM-TLS application](#initialize-the-martsia-application)
+- [Initialize the MARTSIA-EVM-TLS application](#initialize-the-martsia-evm-tls-application)
 - [Document ciphering](#document-ciphering)
 - [Access to data](#access-to-data)
 
