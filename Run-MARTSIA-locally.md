@@ -4,9 +4,9 @@
 - [Access to data](#access-to-data)
 
 ## Set the environment
-After deploying the contract, move to the `MARTSIA-demo/src` folder and open the .env file with a text editor as follows
+After deploying the contract, move to the `MARTSIA-EVM-TLS/src` folder and open the .env file with a text editor as follows
 ```terminal
-edo@docker-container:/MARTSIA-demo/src#:~$ nano .env
+edo@docker-container:/MARTSIA-EVM-TLS/src#:~$ nano .env
 ```
 (The container comes endowed with `nano`, but feel free to install alternative IDEs of your choice).
 Below, you can find a default example of which entries the file must contain:
@@ -105,19 +105,19 @@ INTERNATIONAL_CUSTOMS_PRIVATEKEY="0xb1f87da1bf859936ce7baebc40a8cd309c13eaef2276
 INTERNATIONAL_CARRIER_ADDRESS="0xaA799c5cF973b4efe8386D4AcEfdAa2BF8e76Ab3"
 INTERNATIONAL_CARRIER_PRIVATEKEY="0x79b5e533324a3a7273616c4586959d9fc78723c1036e86ca1a9c3aaaef6953e2"
 ```
-These pre-built addresses and private keys are from the accounts generated within the Ganache workspace from the Mnemonic of the [simplified start-up](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache).
+These pre-built addresses and private keys are from the accounts generated within the Ganache workspace from the Mnemonic of the [simplified start-up](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache).
 
-If you choose the [simplified start-up](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache), it should already be ready to run with the right accounts from Ganache. The only difference should be the value of the parameter "CONTRACT_ADDRESS_MARTSIA". 
+If you choose the [simplified start-up](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache), it should already be ready to run with the right accounts from Ganache. The only difference should be the value of the parameter "CONTRACT_ADDRESS_MARTSIA". 
 
-On the other hand, if you choose the [standard start-up](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache), you need to modify the file and provide for each role a configuration address/key pair from Ganache. In Ganache, the addresses are in clear and the associated private keys can be found by clicking on the key icons to the right. This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
+On the other hand, if you choose the [standard start-up](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache), you need to modify the file and provide for each role a configuration address/key pair from Ganache. In Ganache, the addresses are in clear and the associated private keys can be found by clicking on the key icons to the right. This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
 
 Here, if you want, you can customize the system, for example change the number of authorities or the actors.
 
-If you chose another "Common Name" during the [generation of the SSL Certificates for the server](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#generate-the-ssl-certificates), you need to change the value of the "SERVER_SNI_HOSTNAME" parameter.
+If you chose another "Common Name" during the [generation of the SSL Certificates for the server](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Requirements,-installation-and-preliminary-operations#generate-the-ssl-certificates), you need to change the value of the "SERVER_SNI_HOSTNAME" parameter.
 
-To conclude, move to the `MARTSIA-demo/sh_files` within your container and run
+To conclude, move to the `MARTSIA-EVM-TLS/sh_files` within your container and run
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh db_and_IPFS.sh
+edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh db_and_IPFS.sh
 ``` 
 In this manner, we create the auxiliary relational tables to store temporary data (yellow pages, seeds, RSA private keys, etc.) and we start IPFS.
 
@@ -125,7 +125,7 @@ Let this service instance run on its own. We are not going to meddle with it for
 
 If you ever wish to reset all the auxiliary relational tables to start from scratch you can run the following command
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh reset_db.sh
+edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh reset_db.sh
 ```
 
 ## Initialize the MARTSIA application
@@ -145,14 +145,14 @@ or create a docker group to solve the problem once and for all following [this d
 ```terminal
 edo@ubuntu-home:~$ ./$GANACHE_FILE
 ```
-where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#set-up-the-smart-contract) and open the [previously created workspace](https://github.com/apwbs/MARTSIA-demo/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache).
+where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Requirements,-installation-and-preliminary-operations#set-up-the-smart-contract) and open the [previously created workspace](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache).
 
 Then, run a new docker instance with
 ```terminal
 edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
 
-You can find the following set of default roles in `MARTSIA-demo/json_files/roles.json`:
+You can find the following set of default roles in `MARTSIA-EVM-TLS/json_files/roles.json`:
 ```json
 {
     "MANUFACTURER": "MANUFACTURER@AUTH1",
@@ -164,16 +164,16 @@ You can find the following set of default roles in `MARTSIA-demo/json_files/role
 ```
 If you defined in the `.env` file different actors or you want to change these attributes, feel free to edit this file.
 
-To initialize MARTSIA using a custom metadata file (say, `$CUSTOM_FILE`), within the docker container, run the following command from the `MARTSIA-demo/sh_files` folder
+To initialize MARTSIA using a custom metadata file (say, `$CUSTOM_FILE`), within the docker container, run the following command from the `MARTSIA-EVM-TLS/sh_files` folder
 
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certifications.sh --input $CUSTOM_FILE
+edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh certifications.sh --input $CUSTOM_FILE
 ```
 
-For example, we initialize MARTSIA using the `roles.json` file in the `MARTSIA-demo/json_files` folder
+For example, we initialize MARTSIA using the `roles.json` file in the `MARTSIA-EVM-TLS/json_files` folder
 
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh certifications.sh --input ../json_files/roles.json
+edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh certifications.sh --input ../json_files/roles.json
 ```
 
 This command stores on chain the necessary metadata about all the readers, including their attributes and blockchain account addresses.
@@ -182,12 +182,12 @@ The registration of the actors’ metadata triggers the start of a new process i
 ```
 process instance id: 14925635490112570688
 ```
-The process instance identifier will be automatically added to the `MARTSIA-demo/src/.env` file.
+The process instance identifier will be automatically added to the `MARTSIA-EVM-TLS/src/.env` file.
 
 ## Authorities initialization
-To initialize the authorities, move to `MARTSIA-demo/sh_files` from a regular console (not inside the container), and execute the following command
+To initialize the authorities, move to `MARTSIA-EVM-TLS/sh_files` from a regular console (not inside the container), and execute the following command
 ```terminal
-edo@ubuntu-home/MARTSIA-demo/sh_files:~$ bash authorities.sh
+edo@ubuntu-home/MARTSIA-EVM-TLS/sh_files:~$ bash authorities.sh
 ```
 
 This script will start "n" consoles, depending on how many authorities there are. At the end of this operation, all the authorities will be initialized and ready to answer for request partial decryption keys from the actors.
@@ -200,9 +200,9 @@ You should see the authority servers up and running, listening for partial decry
 You should leave the consoles in IDLE.
 
 ## Document ciphering
-The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `MARTSIA-demo/input_files` folder, where four example items are preloaded (`export_document_slice1.pdf`, `export_document_slice2.pdf`, `export_document_slice3.pdf` and `export_document_slice4.pdf`).
+The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `MARTSIA-EVM-TLS/input_files` folder, where four example items are preloaded (`export_document_slice1.pdf`, `export_document_slice2.pdf`, `export_document_slice3.pdf` and `export_document_slice4.pdf`).
 
-A set of default policies to access the items is saved in the `MARTSIA-demo/json_files/policies.json` file:
+A set of default policies to access the items is saved in the `MARTSIA-EVM-TLS/json_files/policies.json` file:
 ```json
 {
     "export_document_slice1.pdf": "(CUSTOMS@AUTH1 or ((SUPPLIER@AUTH3 and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1 or (CARRIER@AUTH2 and INTERNATIONAL@AUTH3)))",
@@ -215,13 +215,13 @@ A set of default policies to access the items is saved in the `MARTSIA-demo/json
 You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in [this paper](https://arxiv.org/abs/2303.17977). We shall refer to the policy file as `$POLICIES_FILE`.
 
 
-To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a docker instance within `MARTSIA-demo/sh_files`
+To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a docker instance within `MARTSIA-EVM-TLS/sh_files`
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh cipher.sh --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
+edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh cipher.sh --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
 For example, we make the "INTERNATIONAL_SUPPLIER" actor request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies with the following command 
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh cipher.sh --sender_name INTERNATIONAL_SUPPLIER --input ../input_files/ --policies ../json_files/policies.json
+edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh cipher.sh --sender_name INTERNATIONAL_SUPPLIER --input ../input_files/ --policies ../json_files/policies.json
 ```
 In the terminal where the "INTERNATIONAL_SUPPLIER" is running you can see the id's associated to every file (in the MARTSIA context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
 ```
@@ -253,15 +253,15 @@ This last step can be seen as two separated phases. First, the reader asks each 
 edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
 
-Move to `MARTSIA-demo/sh_files` and run
+Move to `MARTSIA-EVM-TLS/sh_files` and run
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh decipher.sh --message_id $MESSAGE_ID --slice_id $SLICE_ID --requester_name $READER_NAME --output_folder $PATH_TO_OUTPUT_FOLDER
+edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh decipher.sh --message_id $MESSAGE_ID --slice_id $SLICE_ID --requester_name $READER_NAME --output_folder $PATH_TO_OUTPUT_FOLDER
 ```
 `$MESSAGE_ID` is the identifier of the message and `$SLICE_ID` the item you wish to inspect. As mentioned earlier, for simplicity, in this demo, the `$MESSAGE_ID` can be specified either with the numeric identifier itself or directly as the string "last_message_id". The `$SLICE_ID` instead can be provided again as numeric identifier, as "sliceX" where X is the slice number or directly by the name of the file encrypted. `$READER_NAME` instead is the name of the reader who is performing the action.
 
 For example 
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh decipher.sh --message_id last_message_id --slice_id slice1 --requester_name MANUFACTURER --output_folder ../output_files/
+edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh decipher.sh --message_id last_message_id --slice_id slice1 --requester_name MANUFACTURER --output_folder ../output_files/
 ```
 If the policy allows it, you will see the requested item in clear in the output folder you specified. 
 
