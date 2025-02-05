@@ -33,9 +33,9 @@ edo@ubuntu-home:~$ docker pull apwbs/martsia:martsia_ethereum
 
 Clone this repo on your computer with 
 ```terminal
-edo@ubuntu-home:~$ git clone https://github.com/apwbs/MARTSIA-demo.git
+edo@ubuntu-home:~$ git clone https://github.com/apwbs/MARTSIA-EVM-TLS.git
 ```
-In the following, we will refer to the **absolute path** of the directory in which you cloned the project as `$PATH_TO_REPO_FOLDER`. At the end of the cloning, you should find a directory named `MARTSIA-demo` inside `$PATH_TO_REPO_FOLDER`.
+In the following, we will refer to the **absolute path** of the directory in which you cloned the project as `$PATH_TO_REPO_FOLDER`. At the end of the cloning, you should find a directory named `MARTSIA-EVM-TLS` inside `$PATH_TO_REPO_FOLDER`.
 After that, start one or more containers from the image previously downloaded. To do this, run 
 ```terminal
 edo@ubuntu-home:~$ docker images
@@ -43,13 +43,13 @@ edo@ubuntu-home:~$ docker images
 and copy the 'IMAGE ID' of the martsia_ethereum image created at the previous step (e.g., `5927c8edcaf6`; we will refer to it as `$IMAGE_ID`). Then, 
 run 
 ```terminal
-edo@ubuntu-home:~$ docker run -it --name martsia_ethereum_container --network host -v $PATH_TO_REPO_FOLDER/MARTSIA-demo/:/MARTSIA-demo $IMAGE_ID
+edo@ubuntu-home:~$ docker run -it --name martsia_ethereum_container --network host -v $PATH_TO_REPO_FOLDER/MARTSIA-EVM-TLS/:/MARTSIA-EVM-TLS $IMAGE_ID
 ```
 to create a container starting from that image. At this stage, you should see a prompt in your terminal logged as `root` in the container instance.
 
-Move to `MARTSIA-demo` from within your container instance, as from now on that is the environment from which we operate:
+Move to `MARTSIA-EVM-TLS` from within your container instance, as from now on that is the environment from which we operate:
 ```terminal
-edo@docker-container: cd MARTSIA-demo
+edo@docker-container: cd MARTSIA-EVM-TLS
 ```
 #### A note about containers
 To run the same first instance of a previously created container again, run `docker start martsia_ethereum_container`, then run 
@@ -58,13 +58,13 @@ Running other instances (from the second on) of the same container with `docker 
 
 ## Generate the SSL Certificates
 The purpose of this step is to generate the SSL certificates necessary for the communication between the different components of the system. 
-From within the container (remember: inside the `MARTSIA-demo` sub-directory) create a new directory named `Keys` and move there:
+From within the container (remember: inside the `MARTSIA-EVM-TLS` sub-directory) create a new directory named `Keys` and move there:
 ```terminal
-edo@docker-container:/MARTSIA-demo#:~$ mkdir Keys && cd Keys
+edo@docker-container:/MARTSIA-EVM-TLS#:~$ mkdir Keys && cd Keys
 ```
  and run the following command to generate the keys for the **server**:
 ```terminal
-edo@docker-container:/MARTSIA-demo/Keys#:~$ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out server.crt
+edo@docker-container:/MARTSIA-EVM-TLS/Keys#:~$ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out server.crt
 ```
 
 Fill in the requested data on the terminal. For example:
@@ -77,11 +77,11 @@ Organizational Unit Name (eg, section) []:Department of Computer Science
 Common Name (e.g. server FQDN or YOUR name) []:DI-Sapienza
 Email Address []:di@uniroma1.it
 ```
-**Save the common name** somewhere (here, `DI-Sapienza`), as it will be requested [later](https://github.com/apwbs/MARTSIA-demo/wiki/Run-MARTSIA-locally#set-the-environment)!
+**Save the common name** somewhere (here, `DI-Sapienza`), as it will be requested [later](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Run-MARTSIA-locally#set-the-environment)!
 
 Then, run the following command to generate the keys for the **client**:
 ```terminal
-edo@docker-container:/MARTSIA-demo/Keys#:~$ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout client.key -out client.crt
+edo@docker-container:/MARTSIA-EVM-TLS/Keys#:~$ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout client.key -out client.crt
 ```
 
 and fill in the required data like before. For example:
@@ -118,15 +118,15 @@ For this tutorial, you can initiate Ganache in two ways:
 
 Finally click on 'START' in the top right-hand corner to launch Ganache. Keep the Ganache console and its GUI open for the upcoming steps.
 
-The following commands should work without any issues, but if you encounter some IP address or PORT problems, copy the IP of the RPC SERVER, the PORT NUMBER and the NETWORK ID variables (you can see them in the top header of the window, e.g., `127.0.0.1` in `HTTP://127.0.0.1:7545` for the RCP SERVER, `7545` for the PORT NUMBER and `5777` for the NETWORK ID) in the `module.exports[networks][development][host]` configuration value of the `$PATH_TO_REPO_FOLDER/MARTSIA-demo/blockchain/truffle-config.js` file (lines 93, 94, 95).
+The following commands should work without any issues, but if you encounter some IP address or PORT problems, copy the IP of the RPC SERVER, the PORT NUMBER and the NETWORK ID variables (you can see them in the top header of the window, e.g., `127.0.0.1` in `HTTP://127.0.0.1:7545` for the RCP SERVER, `7545` for the PORT NUMBER and `5777` for the NETWORK ID) in the `module.exports[networks][development][host]` configuration value of the `$PATH_TO_REPO_FOLDER/MARTSIA-EVM-TLS/blockchain/truffle-config.js` file (lines 93, 94, 95).
 
-At this stage, the smart contract can be deployed onto the blockchain. To do so, enter the container instance you created before, navigate to the `MARTSIA-demo/sh_files` folder, run 
+At this stage, the smart contract can be deployed onto the blockchain. To do so, enter the container instance you created before, navigate to the `MARTSIA-EVM-TLS/sh_files` folder, run 
 ```terminal
-edo@docker-container:/MARTSIA-demo/sh_files#:~$ sh deployment.sh
+edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh deployment.sh
 ```
 and wait for the deployment of the contract on-chain.
 
 ## All set!
 Congratulations! You have just finished setting up the preliminary operations. Feel free to take a well-deserved moment of pride! Then, read next:
-[Run MARTSIA locally](https://github.com/apwbs/MARTSIA-demo/wiki/Run-MARTSIA-locally).
+[Run MARTSIA locally](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Run-MARTSIA-locally).
 
