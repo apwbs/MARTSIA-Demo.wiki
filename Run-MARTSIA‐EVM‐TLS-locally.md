@@ -128,7 +128,7 @@ If you ever wish to reset all the auxiliary relational tables to start from scra
 edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh reset_db.sh
 ```
 
-## Initialize the MARTSIA application
+## Initialize the MARTSIA-EVM-TLS application
 
 Every time you wish to play with MARTSIA, a terminal with the container instance up and running is necessary.
 If you do not have any opened container, neither IPFS, execute this command and **perform the actions above**:
