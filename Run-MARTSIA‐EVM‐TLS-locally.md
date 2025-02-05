@@ -111,7 +111,7 @@ If you choose the [simplified start-up](https://github.com/apwbs/MARTSIA-EVM-TLS
 
 On the other hand, if you choose the [standard start-up](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache), you need to modify the file and provide for each role a configuration address/key pair from Ganache. In Ganache, the addresses are in clear and the associated private keys can be found by clicking on the key icons to the right. This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
 
-Here, if you want, you can customize the system, for example change the number of authorities or the actors.
+Here, if you want, you can customize the system, for example change the number of Authorities or the actors.
 
 If you chose another "Common Name" during the [generation of the SSL Certificates for the server](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Requirements,-installation-and-preliminary-operations#generate-the-ssl-certificates), you need to change the value of the "SERVER_SNI_HOSTNAME" parameter.
 
@@ -184,20 +184,45 @@ process instance id: 14925635490112570688
 ```
 The process instance identifier will be automatically added to the `MARTSIA-EVM-TLS/src/.env` file.
 
-## Authorities initialization
-To initialize the authorities, move to `MARTSIA-EVM-TLS/sh_files` from a regular console (not inside the container), and execute the following command
-```terminal
+## Initializing Authorities
+
+### Method 1: Multiple Consoles
+
+To initialize the Authorities, move to `MARTSIA-EVM-TLS/sh_files` from a regular console (not inside the container) and execute the following command:
+
+```sh
 edo@ubuntu-home/MARTSIA-EVM-TLS/sh_files:~$ bash authorities.sh
 ```
 
-This script will start "n" consoles, depending on how many authorities there are. At the end of this operation, all the authorities will be initialized and ready to answer for request partial decryption keys from the actors.
+This script will start "n" consoles, depending on how many Authorities there are. At the end of this operation, all the Authorities will be initialized and ready to answer requests for partial decryption keys from the actors.
 
-You should see the authority servers up and running, listening for partial decryption keys requests like this (the IP could be different):
+You should see the Authority servers up and running, listening for partial decryption key requests like this (the IP could be different):
+
 ```
 [STARTING] server is starting...
 [LISTENING] Server is listening on 192.168.1.21
 ```
 You should leave the consoles in IDLE.
+
+
+### Method 2: Single Console
+
+Alternatively, you can start all Authorities within a single console using Docker:
+
+1. Open a new Docker instance:
+   ```sh
+   docker exec -it martsia_ethereum_container bash
+   ```
+2. Change directory:
+   ```sh
+   cd /MARTSIA-EVM-TLS/sh_files
+   ```
+3. Run the alternative script:
+   ```sh
+   sh authorities_Single_Console.sh
+   ```
+
+This method keeps all Authority processes within a single console instead of opening multiple terminal instances. Also in this case, you should leave the consoles in IDLE.
 
 ## Document ciphering
 The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `MARTSIA-EVM-TLS/input_files` folder, where four example items are preloaded (`export_document_slice1.pdf`, `export_document_slice2.pdf`, `export_document_slice3.pdf` and `export_document_slice4.pdf`).
@@ -207,7 +232,7 @@ A set of default policies to access the items is saved in the `MARTSIA-EVM-TLS/j
 {
     "export_document_slice1.pdf": "(CUSTOMS@AUTH1 or ((SUPPLIER@AUTH3 and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1 or (CARRIER@AUTH2 and INTERNATIONAL@AUTH3)))",
     "export_document_slice2.pdf": "(CUSTOMS@AUTH1 or (SUPPLIER@AUTH4 and INTERNATIONAL@AUTH2))",
-    "export_document_slice3.pdf": "((SUPPLIER@AUTH4 and SUPPLIER@AUTH3 and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1)",
+    "export_document_slice3.pdf": "((SUPPLIER@2+ and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1)",
     "export_document_slice4.pdf": "(CUSTOMS@AUTH1 or ((SUPPLIER@AUTH3 and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1))"
 }
 
@@ -246,7 +271,7 @@ It is absolutely incomprehensible, isn't it?
 
 
 ## Access to data
-This last step can be seen as two separated phases. First, the reader asks each authority for the portion of the final decryption key (partial decryption key) that they are responsible for generating. In the second phase, the reader merges all the partial keys to create the final decryption key, enabling access to the documents. To simplify these steps we merged them together in a single command.
+This last step can be seen as two separated phases. First, the reader asks each Authority for the portion of the final decryption key (partial decryption key) that they are responsible for generating. In the second phase, the reader merges all the partial keys to create the final decryption key, enabling access to the documents. To simplify these steps we merged them together in a single command.
 
  To read the decrypted data, if needed, open a new docker instance with 
 ```terminal
