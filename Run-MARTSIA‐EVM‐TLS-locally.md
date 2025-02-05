@@ -139,7 +139,7 @@ If you encounter a permission error, re-run
 ```terminal
 edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
 ```
-or create a docker group to solve the problem once and for all following [this docker documentation](https://docs.docker.com/engine/install/linux-postinstall/).
+or create a Docker group to solve the problem once and for all following [this Docker documentation](https://docs.docker.com/engine/install/linux-postinstall/).
 
 **NOTE**: If you closed Ganache, you also need to restart it and keep the Ganache console and its GUI open. Within a default terminal, navigate to the Ganache folder and run
 ```terminal
@@ -147,7 +147,7 @@ edo@ubuntu-home:~$ ./$GANACHE_FILE
 ```
 where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Requirements,-installation-and-preliminary-operations#set-up-the-smart-contract) and open the [previously created workspace](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache).
 
-Then, run a new docker instance with
+Then, run a new Docker instance with
 ```terminal
 edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
@@ -164,7 +164,7 @@ You can find the following set of default roles in `MARTSIA-EVM-TLS/json_files/r
 ```
 If you defined in the `.env` file different actors or you want to change these attributes, feel free to edit this file.
 
-To initialize MARTSIA using a custom metadata file (say, `$CUSTOM_FILE`), within the docker container, run the following command from the `MARTSIA-EVM-TLS/sh_files` folder
+To initialize MARTSIA using a custom metadata file (say, `$CUSTOM_FILE`), within the Docker container, run the following command from the `MARTSIA-EVM-TLS/sh_files` folder
 
 ```terminal
 edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh certifications.sh --input $CUSTOM_FILE
@@ -207,7 +207,7 @@ You should leave the consoles in IDLE.
 
 ### Method 2: Single Console
 
-Alternatively, you can start all Authorities within a single console using Docker:
+Alternatively, you can start all Authorities within a single console:
 
 1. Open a new Docker instance:
    ```terminal
@@ -240,7 +240,7 @@ A set of default policies to access the items is saved in the `MARTSIA-EVM-TLS/j
 You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in [this paper](https://arxiv.org/abs/2303.17977). We shall refer to the policy file as `$POLICIES_FILE`.
 
 
-To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a docker instance within `MARTSIA-EVM-TLS/sh_files`
+To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a Docker instance within `MARTSIA-EVM-TLS/sh_files`
 ```terminal
 edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh cipher.sh --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
@@ -273,7 +273,7 @@ It is absolutely incomprehensible, isn't it?
 ## Access to data
 This last step can be seen as two separated phases. First, the reader asks each Authority for the portion of the final decryption key (partial decryption key) that they are responsible for generating. In the second phase, the reader merges all the partial keys to create the final decryption key, enabling access to the documents. To simplify these steps we merged them together in a single command.
 
- To read the decrypted data, if needed, open a new docker instance with 
+ To read the decrypted data, if needed, open a new Docker instance with 
 ```terminal
 edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
