@@ -128,5 +128,5 @@ and wait for the deployment of the contract on-chain.
 
 ## All set!
 Congratulations! You have just finished setting up the preliminary operations. Feel free to take a well-deserved moment of pride! Then, read next:
-[Run MARTSIA-EVM-TLS locally](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Run-MARTSIA-EVM-TLS-locally).
+[Run MARTSIA-EVM-TLS locally](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Run-MARTSIA%E2%80%90EVM%E2%80%90TLS-locally).
 
