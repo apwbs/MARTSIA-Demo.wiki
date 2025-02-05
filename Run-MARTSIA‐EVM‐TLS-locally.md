@@ -222,7 +222,7 @@ Alternatively, you can start all Authorities within a single console:
    edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh authorities_Single_Console.sh
    ```
 
-This method keeps all Authority processes within a single console instead of opening multiple terminal instances. Also in this case, you should leave the consoles in IDLE.
+This method keeps all Authority processes within a single console instead of opening multiple terminal instances. Also in this case, you should leave the console in IDLE.
 
 ## Document ciphering
 The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `MARTSIA-EVM-TLS/input_files` folder, where four example items are preloaded (`export_document_slice1.pdf`, `export_document_slice2.pdf`, `export_document_slice3.pdf` and `export_document_slice4.pdf`).
