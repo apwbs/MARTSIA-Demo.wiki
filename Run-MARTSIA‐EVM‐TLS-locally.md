@@ -176,7 +176,7 @@ For example, we initialize MARTSIA using the `roles.json` file in the `MARTSIA-E
 edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh certifications.sh --input ../json_files/roles.json
 ```
 
-This command stores on chain the necessary metadata about all the readers, including their attributes and blockchain addresses.
+This command stores on chain the necessary metadata about all the Readers, including their attributes and blockchain addresses.
 
 The registration of the actors’ metadata triggers the start of a new process instance. You should read among the output lines something like the following
 ```
@@ -271,7 +271,7 @@ It is absolutely incomprehensible, isn't it?
 
 
 ## Access to data
-This last step can be seen as two separated phases. First, the reader asks each Authority for the portion of the final decryption key (partial decryption key) that they are responsible for generating. In the second phase, the reader merges all the partial keys to create the final decryption key, enabling access to the documents. To simplify these steps we merged them together in a single command.
+This last step can be seen as two separated phases. First, the Reader asks each Authority for the portion of the final decryption key (partial decryption key) that they are responsible for generating. In the second phase, the Reader merges all the partial keys to create the final decryption key, enabling access to the documents. To simplify these steps we merged them together in a single command.
 
  To read the decrypted data, if needed, open a new Docker instance with 
 ```terminal
@@ -282,7 +282,7 @@ Move to `MARTSIA-EVM-TLS/sh_files` and run
 ```terminal
 edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh decipher.sh --message_id $MESSAGE_ID --slice_id $SLICE_ID --requester_name $READER_NAME --output_folder $PATH_TO_OUTPUT_FOLDER
 ```
-`$MESSAGE_ID` is the identifier of the message and `$SLICE_ID` the item you wish to inspect. As mentioned earlier, for simplicity, in this demo, the `$MESSAGE_ID` can be specified either with the numeric identifier itself or directly as the string "last_message_id". The `$SLICE_ID` instead can be provided again as numeric identifier, as "sliceX" where X is the slice number or directly by the name of the file encrypted. `$READER_NAME` instead is the name of the reader who is performing the action.
+`$MESSAGE_ID` is the identifier of the message and `$SLICE_ID` the item you wish to inspect. As mentioned earlier, for simplicity, in this demo, the `$MESSAGE_ID` can be specified either with the numeric identifier itself or directly as the string "last_message_id". The `$SLICE_ID` instead can be provided again as numeric identifier, as "sliceX" where X is the slice number or directly by the name of the file encrypted. `$READER_NAME` instead is the name of the Reader who is performing the action.
 
 For example 
 ```terminal
