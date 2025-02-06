@@ -121,7 +121,7 @@ edo@docker-container:/MARTSIA-EVM-TLS/sh_files#:~$ sh db_and_IPFS.sh
 ``` 
 In this manner, we create the auxiliary relational tables to store temporary data (yellow pages, seeds, RSA private keys, etc.) and we start IPFS.
 
-Let this service instance run on its own. We are not going to meddle with it for a while.
+Let this service instance run on its own.
 
 If you ever wish to reset all the auxiliary relational tables to start from scratch you can run the following command
 ```terminal
