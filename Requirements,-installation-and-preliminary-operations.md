@@ -77,7 +77,7 @@ Organizational Unit Name (eg, section) []:Department of Computer Science
 Common Name (e.g. server FQDN or YOUR name) []:DI-Sapienza
 Email Address []:di@uniroma1.it
 ```
-**Save the common name** somewhere (here, `DI-Sapienza`), as it will be requested [later](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Run-MARTSIA-locally#set-the-environment)!
+**Save the common name** somewhere (here, `DI-Sapienza`), as it will be requested [later](https://github.com/apwbs/MARTSIA-EVM-TLS/wiki/Run-MARTSIA-EVM-TLS-locally#set-the-environment)!
 
 Then, run the following command to generate the keys for the **client**:
 ```terminal
